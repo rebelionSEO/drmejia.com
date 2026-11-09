@@ -21,3 +21,4 @@
 }
 .mx-caption b { color: var(--brand, #0E3A43); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .mx-scene-canvas, .mx-tag { transition: none; } }
+.mx-axis { position: absolute; font: 600 11px/1 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink-3, #596E6B); white-space: nowrap; }

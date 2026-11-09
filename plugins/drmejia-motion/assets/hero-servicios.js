@@ -148,4 +148,5 @@
         py = e.clientY - hr.top;
         [60, 160, 3600].forEach(function (t) { setTimeout(show, t); });
     }, { passive: true });
+    canvas.addEventListener('mxhover', show);   // the scene says when what's under the pointer changes
 })();

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dr. Mejía Motion
  * Description: Motion for the inner pages: scroll reveals, mouse effects and each page's own animation. The theme is untouched; deactivate the plugin to return to the static pages.
- * Version: 1.0.3
+ * Version: 1.1.0
  * Author: Dr. Gerardo Mejía
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DRMEJIA_MOTION_VERSION', '1.0.3' );
+define( 'DRMEJIA_MOTION_VERSION', '1.1.0' );
 
 /**
  * Enqueue the motion layer on the site's pages (not the homepage, which has its own motion in the
@@ -18,7 +18,7 @@ define( 'DRMEJIA_MOTION_VERSION', '1.0.3' );
  * first paint. Page-specific files are picked by the page slug and only load where they exist:
  * hero-<slug>.js (a particle scene, with scenes.js) and sig-<slug>.js (the page's signature).
  * Some pages share another page's hero: the dedicated Consulta genética page uses the family tree
- * that /servicios/ shows.
+ * that /servicios/ shows, and the Pediatría page (servicios/consulta-pediatrica) uses the growth chart.
  */
 function drmejia_motion_enqueue() {
 	if ( is_admin() || is_front_page() || ! is_page() ) {
@@ -26,7 +26,8 @@ function drmejia_motion_enqueue() {
 	}
 	$slug  = sanitize_key( get_post_field( 'post_name', get_queried_object_id() ) );
 	$heroes = array(
-		'asesoria-genetica' => 'servicios',
+		'asesoria-genetica'   => 'servicios',
+		'consulta-pediatrica' => 'pediatria',
 	);
 	$hero  = isset( $heroes[ $slug ] ) ? $heroes[ $slug ] : $slug;
 	$url   = plugin_dir_url( __FILE__ ) . 'assets/';

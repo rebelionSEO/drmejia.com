@@ -8,6 +8,7 @@
 //  - pedigree:   a three-generation family tree in standard pedigree symbols; generations grow in turn.
 //  - karyotype:  46 chromosomes, banded, from a metaphase spread into an ordered karyogram.
 //  - stream:     cell-free DNA fragments flowing in the mother's blood; about 1 in 10 is placental.
+//  - growth:     a length-for-age growth chart (WHO standards) with one child's visits plotted in turn.
 // The pointer pushes nearby particles aside and, on the family tree and the karyotype, brings the
 // person or chromosome pair under it into focus. Hosts read canvas.mxHover to show a label.
 (function () {
@@ -957,6 +958,201 @@
         return out;
     }
 
+    // ---- growth chart (pediatrics) ----------------------------------------------------------------------
+    // Length-for-age, boys 0–24 months, WHO Child Growth Standards (LMS; L = 1 for length, so a
+    // percentile is M × (1 + z·S)). Bands P3–P97 and P15–P85, the median line, and one child's
+    // measurements at the usual well-child visits, each appearing in turn (beats).
+    var WHO_M = [49.8842, 54.7244, 58.4249, 61.4292, 63.886, 65.9026, 67.6236, 69.1645, 70.5994, 71.9687, 73.2812, 74.5388, 75.7488,
+        76.9186, 78.0497, 79.1458, 80.2113, 81.2487, 82.2587, 83.2418, 84.1996, 85.1348, 86.0477, 86.941, 87.8161];
+    var WHO_S = [0.03795, 0.03557, 0.03424, 0.03328, 0.03257, 0.03204, 0.03165, 0.03139, 0.03124, 0.03117, 0.03118, 0.03125, 0.03137,
+        0.03154, 0.03174, 0.03197, 0.03222, 0.0325, 0.03279, 0.0331, 0.03342, 0.03376, 0.0341, 0.03445, 0.03479];
+    var VISITS = [0, 1, 2, 4, 6, 9, 12, 15, 18, 24];   // months
+    var CHILD_Z = [-0.2, -0.05, 0.1, 0.2, 0.3, 0.35, 0.4, 0.42, 0.45, 0.5];   // a healthy child, a little above the median
+    function whoLength(m, z) {
+        var i = Math.min(23, Math.floor(m)), f = m - i;
+        var M = WHO_M[i] + (WHO_M[i + 1] - WHO_M[i]) * f, S = WHO_S[i] + (WHO_S[i + 1] - WHO_S[i]) * f;
+        return M * (1 + z * S);
+    }
+    var GROWTH_CM = [44, 96];
+    function growthXY(m, cm) {   // months 0–24 → x −5.2..5.2; length 44–96 cm → y −2.8..2.8
+        return [-5.2 + m / 24 * 10.4, -2.8 + (cm - GROWTH_CM[0]) / (GROWTH_CM[1] - GROWTH_CM[0]) * 5.6];
+    }
+    // How big the chart is drawn for a stage box; hosts use the same rule to place axis labels.
+    function GROWTH_UNIT(sr) { return Math.min(sr.width / 11.8, sr.height / 6.6); }
+    function growthVisit(k) {
+        var m = VISITS[k];
+        return { m: m, cm: whoLength(m, CHILD_Z[k]), xy: growthXY(m, whoLength(m, CHILD_Z[k])) };
+    }
+
+    // ---- pediatric background objects (behind the growth chart) ---------------------------------------
+    // Drawn once on a small 2D canvas and sampled into points (x, y in −1..1, y up): the fill sparsely,
+    // the outline densely, so each reads as a soft particle silhouette once it is out of focus.
+    function sampleDrawing(draw, count, rand) {
+        var S = 160, cv = document.createElement('canvas');
+        cv.width = cv.height = S;
+        var g = cv.getContext('2d');
+        g.fillStyle = g.strokeStyle = '#000';
+        g.lineCap = g.lineJoin = 'round';
+        draw(g, S);
+        var px = g.getImageData(0, 0, S, S).data, inside = [], edge = [];
+        for (var y = 1; y < S - 1; y++) {
+            for (var x = 1; x < S - 1; x++) {
+                if (px[(y * S + x) * 4 + 3] < 128) { continue; }
+                var e = px[(y * S + x - 1) * 4 + 3] < 128 || px[(y * S + x + 1) * 4 + 3] < 128 ||
+                    px[((y - 1) * S + x) * 4 + 3] < 128 || px[((y + 1) * S + x) * 4 + 3] < 128;
+                (e ? edge : inside).push([x / S * 2 - 1, 1 - y / S * 2]);
+            }
+        }
+        var out = [];
+        for (var i = 0; i < count; i++) {
+            var src = (rand() < 0.6 && edge.length) || !inside.length ? edge : inside, p = src[Math.floor(rand() * src.length)];
+            out.push([p[0] + (rand() - 0.5) * 0.012, p[1] + (rand() - 0.5) * 0.012, src === edge]);
+        }
+        return out;
+    }
+    // Positions are in the chart's units; the far ones are pushed outward because perspective draws
+    // them in toward the middle of the hero (the chart sits right of centre on desktop).
+    var PEDS_BG = [
+        {   // teddy bear
+            at: [-8.6, -0.6, -6.5], size: 2.7, n: 1700, phone: [-4.2, 3.9, -8, 1.5],
+            draw: function (g, S) {
+                var u = S / 10;
+                [[5, 3.4, 1.9], [3.3, 1.8, 0.75], [6.7, 1.8, 0.75], [5, 6.7, 2.4], [2.9, 5.6, 0.9], [7.1, 5.6, 0.9], [3.8, 8.8, 1], [6.2, 8.8, 1]].forEach(function (c) {
+                    g.beginPath(); g.arc(c[0] * u, c[1] * u, c[2] * u, 0, TAU); g.fill();
+                });
+            }
+        },
+        {   // stethoscope
+            at: [15.8, 2.5, -6], size: 1.7, n: 1400, phone: [3.9, 3.9, -8, 1.5],
+            draw: function (g, S) {
+                var u = S / 10;
+                g.lineWidth = u * 0.45;
+                g.beginPath(); g.moveTo(3, 1); g.moveTo(3 * u, 1 * u); g.bezierCurveTo(2.4 * u, 4.4 * u, 7.6 * u, 4.4 * u, 7 * u, 1 * u); g.stroke();
+                g.beginPath(); g.moveTo(5 * u, 3.9 * u); g.bezierCurveTo(5 * u, 6.5 * u, 7.6 * u, 6.2 * u, 7.4 * u, 7.6 * u); g.stroke();
+                g.beginPath(); g.arc(7.4 * u, 8.2 * u, 1 * u, 0, TAU); g.fill();
+                [[3, 1], [7, 1]].forEach(function (e) { g.beginPath(); g.arc(e[0] * u, e[1] * u, 0.4 * u, 0, TAU); g.fill(); });
+            }
+        },
+        {   // vaccination card: a grid of doses, some given
+            at: [-5.4, -4.4, -8.5], size: 2.6, n: 1300,
+            draw: function (g, S) {
+                var u = S / 10;
+                g.lineWidth = u * 0.3;
+                g.strokeRect(1 * u, 2 * u, 8 * u, 6 * u);
+                g.fillRect(1.6 * u, 2.6 * u, 4 * u, 0.5 * u);
+                for (var r = 0; r < 3; r++) {
+                    for (var k = 0; k < 4; k++) {
+                        g.beginPath(); g.arc((2.3 + k * 1.8) * u, (4.4 + r * 1.2) * u, 0.42 * u, 0, TAU);
+                        if (r * 4 + k < 7) { g.fill(); } else { g.lineWidth = u * 0.18; g.stroke(); }
+                    }
+                }
+            }
+        },
+        {   // baby bottle
+            at: [17.9, -3.3, -7.5], size: 1.6, n: 1000,
+            draw: function (g, S) {
+                var u = S / 10;
+                g.beginPath(); g.moveTo(4.4 * u, 0.6 * u); g.quadraticCurveTo(5 * u, -0.2 * u, 5.6 * u, 0.6 * u); g.lineTo(5.8 * u, 2 * u); g.lineTo(4.2 * u, 2 * u); g.fill();
+                g.fillRect(3.6 * u, 2 * u, 2.8 * u, 1 * u);
+                g.lineWidth = u * 0.35;
+                g.strokeRect(3.4 * u, 3.2 * u, 3.2 * u, 6.2 * u);
+                for (var m = 0; m < 4; m++) { g.fillRect(3.4 * u, (4.4 + m * 1.2) * u, 1.2 * u, 0.25 * u); }
+            }
+        }
+    ];
+
+    // Sampled once, in its own idle slot (the scene's prepare step), so the build stays short.
+    var growthBgCache = null;
+    function growthBackground(rand, density) {
+        if (!growthBgCache) {
+            // phones: only the objects with a phone placement, smaller, in the corners above the chart
+            var objs = PEDS_BG.filter(function (o) { return !smallScreen || o.phone; }).map(function (o) {
+                return smallScreen ? { draw: o.draw, n: o.n * 0.6, at: o.phone.slice(0, 3), size: o.phone[3] } : o;
+            });
+            growthBgCache = { objs: objs, bg: objs.map(function (o) { return sampleDrawing(o.draw, Math.round(o.n * density), rand); }) };
+        }
+        return growthBgCache;
+    }
+
+    function buildGrowth(rand, c, density) {
+        var V = VISITS.length, beats = V + 1;   // beat 0: the chart alone; beat k: k visits plotted
+        var nCurve = Math.round(700 * density), nBand = Math.round(2600 * density), nGrid = Math.round(900 * density);
+        var nDot = Math.round(150 * density), nPath = Math.round(60 * density);
+        var prep = growthBackground(rand, density), objs = prep.objs, bg = prep.bg;
+        var M = nCurve * 5 + nBand + nGrid + nDot * V + nPath * (V - 1) + bg.reduce(function (t, pts) { return t + pts.length; }, 0);
+        var sc = placedScene(rand, c, M, beats, V, density), i = 0;
+        function all(x, y, z, col, size, alpha, own, delay) {
+            for (var b = 0; b < beats; b++) { sc.put(b, i, x, y, z, col, size, alpha); }
+            sc.owner[i] = own === undefined ? -1 : own;
+            sc.delays[i] = delay || 0;
+            i++;
+        }
+        // axes (age along the bottom, length up the left), ticks at the visits, faint visit lines
+        for (var g = 0; g < nGrid; g++) {
+            var w = rand();
+            if (w < 0.35) {
+                all(-5.2 + rand() * 10.4, -2.8, -0.1, c.brand2, 1.6, 0.7);
+            } else if (w < 0.55) {
+                all(-5.2, -2.8 + rand() * 5.6, -0.1, c.brand2, 1.6, 0.7);
+            } else {
+                var k = Math.floor(rand() * V), gx = growthXY(VISITS[k], 44)[0];
+                var tick = w < 0.65;
+                all(gx + (rand() - 0.5) * 0.02, tick ? -2.8 - rand() * 0.18 : -2.8 + rand() * 5.6, -0.3, tick ? c.brand2 : c.soft, 1.5, tick ? 0.7 : 0.4);
+            }
+        }
+        // bands: P3–P97 soft, P15–P85 a little denser
+        for (var b2 = 0; b2 < nBand; b2++) {
+            var m = rand() * 24, inner = rand() < 0.55, z = (rand() * 2 - 1) * (inner ? 1.036 : 1.881);
+            var p = growthXY(m, whoLength(m, z));
+            all(p[0], p[1], (rand() - 0.5) * 0.4, inner ? c.accentSoft : c.soft, 2 + rand() * 1.4, inner ? 0.55 : 0.4);
+        }
+        // percentile curves P3, P15, P50, P85, P97
+        [-1.881, -1.036, 0, 1.036, 1.881].forEach(function (z) {
+            for (var q = 0; q < nCurve; q++) {
+                var mm = rand() * 24, pp = growthXY(mm, whoLength(mm, z));
+                all(pp[0], pp[1] + (rand() - 0.5) * 0.03, 0, z === 0 ? c.brand : c.brand2, z === 0 ? 2.2 : 1.7, z === 0 ? 0.9 : 0.55);
+            }
+        });
+        // the child's visits: a dot each, appearing at its beat (rising from the baseline)
+        for (var v = 0; v < V; v++) {
+            var pt = growthVisit(v).xy;
+            for (var d = 0; d < nDot; d++) {
+                var a = rand() * TAU, r = Math.sqrt(rand()) * 0.17;
+                var x = pt[0] + Math.cos(a) * r, y = pt[1] + Math.sin(a) * r;
+                for (var bb = 0; bb < beats; bb++) {
+                    if (bb > v) { sc.put(bb, i, x, y, 0.2, c.deep, 2.4, 0.95); }
+                    else { sc.put(bb, i, pt[0] + (rand() - 0.5) * 0.1, -2.8, 0.2, c.deep, 1.2, 0); }
+                }
+                sc.owner[i] = v;
+                sc.delays[i] = rand() * 0.3;
+                i++;
+            }
+        }
+        // the path between visits, drawn as each new visit lands
+        for (var s = 0; s < V - 1; s++) {
+            var A = growthVisit(s).xy, B = growthVisit(s + 1).xy;
+            for (var e = 0; e < nPath; e++) {
+                var t = rand(), px = A[0] + (B[0] - A[0]) * t, py = A[1] + (B[1] - A[1]) * t;
+                for (var b3 = 0; b3 < beats; b3++) {
+                    if (b3 > s + 1) { sc.put(b3, i, px, py, 0.15, c.warn, 1.8, 0.85); }
+                    else { sc.put(b3, i, A[0], A[1], 0.15, c.warn, 1, 0); }
+                }
+                sc.owner[i] = s + 1;
+                sc.delays[i] = t * 0.5;
+                i++;
+            }
+        }
+        // the background objects: soft, at depth, each a slightly different tint, there from the start
+        bg.forEach(function (pts, k) {
+            var o = objs[k], tintCol = [c.accentSoft, c.soft, tint(c.accent, 0.45), tint(c.brand2, 0.55)][k % 4];
+            pts.forEach(function (p) {
+                all(o.at[0] + p[0] * o.size, o.at[1] + p[1] * o.size, o.at[2] + (rand() - 0.5) * 0.2,
+                    p[2] ? tint(c.brand2, 0.45) : tintCol, p[2] ? 2.6 : 3, p[2] ? 0.34 : 0.2, -1, rand() * 0.5);
+            });
+        });
+        return sc.finish(380, 8);
+    }
+
     // ---- scene types ----------------------------------------------------------------------------------
     // place(): where the subject sits (tilt, size) from the stage box. frame(): camera and story per frame.
 
@@ -1072,6 +1268,47 @@
                     streamLen: STREAM_LEN,
                     flowSpeed: 0.9 * (1 - 0.8 * zoom),
                     push: 0.18
+                };
+            }
+        },
+        // Pediatrics: the growth chart. The visits plot one by one as the page settles (or as the host
+        // steps canvas.mxStory); hovering an age lights that visit and names it (canvas.mxHover).
+        growth: {
+            stage: function (section) { return section.querySelector('.mx-stage'); },
+            keepOut: '.mx-keep',
+            n: N,
+            tapFocus: true,
+            prepare: function (rand) { growthBackground(rand, smallScreen ? 0.6 : 1); },
+            build: function (rand, c) { return buildGrowth(rand, c, smallScreen ? 0.6 : 1); },
+            expose: function (canvas) {
+                canvas.mxValue = function (k) { return growthVisit(k).cm.toFixed(1).replace('.', ',') + ' cm'; };
+                // chart units → page px relative to the stage centre, for the host's axis labels
+                canvas.mxGrowth = { unit: GROWTH_UNIT, xy: growthXY, months: [0, 6, 12, 18, 24], cm: [50, 60, 70, 80, 90] };
+            },
+            place: function (sr) {
+                return { tilt: 0, unitPx: GROWTH_UNIT(sr) };
+            },
+            frame: function (s) {
+                var V = VISITS.length;
+                var beat = s.external ? s.story : clamp((s.elapsed - 1.4) / 0.45, 0, V);
+                var hit = null, best = 0.7;
+                if (s.pointerOn) {
+                    for (var k = 0; k < Math.min(V, Math.floor(beat + 0.001)); k++) {
+                        var d = Math.abs(s.pointer[0] - growthVisit(k).xy[0]);
+                        if (d < best) { best = d; hit = k; }
+                    }
+                }
+                var target = hit === null ? [0, 0, 0] : growthVisit(hit).xy.concat([0.2]);
+                FOCUS.subj = lerp3(FOCUS.subj, target, 0.12);
+                FOCUS.w += ((hit === null ? 0 : 1) - FOCUS.w) * 0.1;
+                return {
+                    follow: 0, fork: -10, beat: beat, lit: hit === null ? null : [hit], hover: hit,
+                    subject: FOCUS.subj,
+                    focusOnSubject: 0.4 + 0.6 * FOCUS.w,
+                    mag: 1 + 0.05 * FOCUS.w,
+                    aperture: 0.04 + 0.03 * FOCUS.w,
+                    spin: Math.sin(s.elapsed * 0.25) * 0.06,
+                    push: 0.04
                 };
             }
         },
@@ -1396,7 +1633,11 @@
                 pointer: [ct * px - st * py, st * px + ct * py], pointerOn: pointerOnTarget, morph: morph,
                 external: typeof canvas.mxStory === 'number', variant: canvas.getAttribute('data-variant') };
             var f = type.frame(s);
-            canvas.mxHover = f.hover === undefined ? null : f.hover;
+            var hover = f.hover === undefined ? null : f.hover;
+            if (hover !== canvas.mxHover) {
+                canvas.mxHover = hover;
+                canvas.dispatchEvent(new CustomEvent('mxhover'));
+            }
             if (morph) {
                 setHighlight(f.lit || null);
                 applyMorph(reduceMotion.matches ? Math.round(f.beat) : f.beat);
@@ -1593,6 +1834,9 @@
             }
             running = true;
             scroll = window.scrollY;
+            if (type.expose) {
+                type.expose(canvas);
+            }
             canvas.classList.add('is-ready');
             if (canvas.parentElement !== section) {
                 canvas.parentElement.classList.add('has-scene');
@@ -1630,7 +1874,11 @@
                 clearTimeout(touchTimer);
                 touchTimer = setTimeout(function () { pointerOnTarget = 0; }, 3500);
             }, { passive: true });
-            document.documentElement.addEventListener('pointerleave', function () {
+            document.documentElement.addEventListener('pointerleave', function (e) {
+                // Touch fires pointerleave right after every tap (no hover); the tap focus ends on its own timer.
+                if (e.pointerType && e.pointerType !== 'mouse') {
+                    return;
+                }
                 pointerOnTarget = 0;
                 pointerTarget = [0, 0];
             });
