@@ -37,6 +37,7 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var debug = /[?&]dna-debug\b/.test(window.location.search);
     var smallScreen = window.innerWidth < 700;
+    var stacked = window.matchMedia('(max-width: 900px)').matches;   // one column: the helix goes behind the text
 
     // ---- shaders --------------------------------------------------------------------------------
     // Particle kinds: 0/1 backbones, 2 base pairs, 3 dust, 4 sparks, 5 halo around the marked pair,
@@ -408,7 +409,7 @@
     var TYPES = {
         hero: {
             stage: function (section) { return section.querySelector('.hero-visual'); },
-            keepOut: '.hero-grid > div:first-child',
+            keepOut: stacked ? null : '.hero-grid > div:first-child',
             n: N,
             build: function (rand, c) { return buildHelix(rand, c, false, smallScreen ? 0.55 : 1, N); },
             place: function (sr) {
@@ -416,18 +417,21 @@
                 return { tilt: (compact ? -78 : 13) * DEG, unitPx: compact ? sr.height * 0.27 : sr.width * 0.25, compact: compact };
             },
             // Scrolling away: the lens zooms onto the marked pair, then the fork unzips the helix.
+            // Phones and tablets (one column): the helix sits behind the text, soft and out of focus, and
+            // scrolls away with the hero instead of following the reader over the text.
             frame: function (s) {
                 var p = clamp(s.scrolled / (s.H * 0.8), 0, 1);
                 var zoom = easeInOut(p / 0.45);
                 var a = backbone(MARK, 0, s.turn), b = backbone(MARK, 1, s.turn);
                 return {
-                    follow: 0.8,
+                    follow: stacked ? 0 : 0.8,
                     fork: -4 + (N + 8) * easeInOut((p - 0.15) / 0.85),
                     subject: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
                     focusOnSubject: zoom,
                     mag: 1 + 0.5 * zoom,
-                    aperture: 0.035 + 0.02 * zoom,
-                    spinScale: 1 - 0.7 * p
+                    aperture: (stacked ? 0.1 : 0.035) + 0.02 * zoom,
+                    spinScale: 1 - 0.7 * p,
+                    opacity: stacked ? 0.4 : undefined
                 };
             }
         },
@@ -600,7 +604,7 @@
             spin += dt * IDLE_SPIN * settle * (lastSpinScale || 1);
         }
 
-        var lastSpinScale = 1;
+        var lastSpinScale = 1, lastOpacity = -1;
 
         function render() {
             var intro = reduceMotion.matches ? 1 : easeOut(elapsed / INTRO);
@@ -608,6 +612,10 @@
             var s = { scrolled: Math.max(0, scroll - top), scrollY: scroll, top: top, H: H, vh: vh, turn: turn, elapsed: elapsed, n: type.n };
             var f = type.frame(s);
             lastSpinScale = f.spinScale || 1;
+            if (f.opacity !== undefined && Math.abs(f.opacity - lastOpacity) > 0.01) {
+                lastOpacity = f.opacity;
+                canvas.style.opacity = f.opacity.toFixed(2);
+            }
             var spinUniform = f.spin !== undefined ? f.spin + pointer[0] * 0.3 : turn;
             if (f.spin !== undefined) {
                 f.subject = foot(HEEL_SITE, spinUniform);

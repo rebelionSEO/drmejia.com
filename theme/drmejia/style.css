@@ -3,7 +3,7 @@ Theme Name: Dr. Mejía
 Theme URI: https://drmejia.com
 Author: Gera Mejía
 Description: Tema personalizado para Dr. Gerardo Mejía — pediatra y genetista clínico. Diseño médico moderno, ES/EN, mobile-first.
-Version: 0.3.5
+Version: 0.3.6
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -464,9 +464,11 @@ main { display: block; }
 
 @media (max-width: 900px) {
     .hero { padding-top: 40px; padding-bottom: 56px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-portrait-wrap { order: -1; width: 100%; max-width: 560px; margin: 0 auto; }
-    .hero-visual { aspect-ratio: 2 / 1; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; position: relative; }
+    /* Phones and tablets: the text comes first and the helix sits behind it. The box that places
+       the helix covers the text column instead of taking a row of its own above it. */
+    .hero-portrait-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .hero-visual { aspect-ratio: auto; height: 100%; }
     .hero-floating-card { display: none; }
 }
 
