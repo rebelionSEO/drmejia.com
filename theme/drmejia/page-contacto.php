@@ -49,6 +49,9 @@ get_header();
                 <?php
                 echo do_shortcode( '[contact-form-7 id="f0e23c7" title="Solicitud de cita web"]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 ?>
+                <p style="font-size: 13px; margin: 16px 0 0;">
+                    <a href="<?php echo esc_url( home_url( '/legal/#privacidad' ) ); ?>"><?php esc_html_e( 'Consulte la política de privacidad.', 'drmejia' ); ?></a>
+                </p>
             </div>
 
             <div class="contact-info-stack">

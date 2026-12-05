@@ -30,6 +30,7 @@
                     <li><a href="<?php echo esc_url( home_url( '/medios/' ) ); ?>"><?php esc_html_e( 'Medios', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>"><?php esc_html_e( 'Preguntas frecuentes', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/profesionales/' ) ); ?>"><?php esc_html_e( 'Para profesionales', 'drmejia' ); ?></a></li>
                     <li><a href="https://www.facebook.com/doctorgerardomejia" rel="me">Facebook del Dr. Mejía</a></li>
                     <li><a href="https://www.tiktok.com/@dr.gmb.gen" rel="me">TikTok del Dr. Mejía</a></li>
                 </ul>
