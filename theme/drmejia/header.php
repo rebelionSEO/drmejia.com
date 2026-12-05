@@ -14,7 +14,12 @@
     <div class="container">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" aria-label="<?php echo esc_attr( sprintf( __( 'Inicio — %s', 'drmejia' ), DRMEJIA_NAME ) ); ?>">
             <?php if ( has_custom_logo() ) : ?>
-                <?php echo wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'brand-logo-image', 'alt' => DRMEJIA_NAME . ' — Genética médica y pediatría', 'loading' => 'eager' ) ); ?>
+                <?php // Right-sized copies of the custom logo (displayed at 150–184px), see assets/img. ?>
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-principal-368.webp' ); ?>"
+                     srcset="<?php echo esc_attr( drmejia_img_srcset( 'logo-principal', array( 184, 368, 552 ) ) ); ?>"
+                     sizes="(max-width: 1160px) 154px, 184px" width="184" height="105"
+                     class="brand-logo-image" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>"
+                     loading="eager" decoding="async" fetchpriority="high">
             <?php else : ?>
                 <span class="monogram" aria-hidden="true">GM</span>
                 <span><?php echo esc_html( DRMEJIA_NAME_SHORT ); ?></span>

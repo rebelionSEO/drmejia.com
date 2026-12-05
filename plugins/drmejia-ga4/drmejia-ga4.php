@@ -139,7 +139,7 @@ function drmejia_social_image( $image ) {
 	if ( is_single( array( 56, 118, 129, 130 ) ) ) {
 		return $image;
 	}
-	return plugins_url( 'assets/drmejia-social.png', __FILE__ );
+	return plugins_url( 'assets/drmejia-social.jpg', __FILE__ );
 }
 add_filter( 'rank_math/opengraph/facebook/og_image', 'drmejia_social_image', 20 );
 add_filter( 'rank_math/opengraph/twitter/twitter_image', 'drmejia_social_image', 20 );
@@ -148,12 +148,12 @@ function drmejia_social_image_meta() {
 	if ( is_admin() || is_single( array( 56, 118, 129, 130 ) ) ) {
 		return;
 	}
-	$image = plugins_url( 'assets/drmejia-social.png', __FILE__ );
+	$image = plugins_url( 'assets/drmejia-social.jpg', __FILE__ );
 	?>
 	<meta property="og:image" content="<?php echo esc_url( $image ); ?>">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:type" content="image/png">
+	<meta property="og:image:type" content="image/jpeg">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
 	<?php

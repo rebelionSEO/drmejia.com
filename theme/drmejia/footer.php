@@ -5,7 +5,7 @@
         <div class="footer-grid">
             <div>
                 <a class="footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( 'Inicio — ' . DRMEJIA_NAME ); ?>">
-                    <img src="<?php echo esc_url( content_url( '/uploads/2026/10/GMB_logo_blanco_transparente_2000.png' ) ); ?>" width="2000" height="1143" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>" loading="lazy" decoding="async">
+                    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-blanco-500.webp' ); ?>" srcset="<?php echo esc_attr( drmejia_img_srcset( 'logo-blanco', array( 250, 500 ) ) ); ?>" sizes="250px" width="250" height="143" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>" loading="lazy" decoding="async">
                 </a>
                 <p style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.7); max-width: 320px;">
                     <?php esc_html_e( 'Genética médica y pediatría en Clínica Perinatal, Managua.', 'drmejia' ); ?>

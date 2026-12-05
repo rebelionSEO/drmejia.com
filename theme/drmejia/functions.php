@@ -295,6 +295,16 @@ function drmejia_whatsapp_url( $message = '' ) {
 }
 
 /**
+ * srcset for a right-sized image bundled in assets/img as <name>-<width>.webp.
+ */
+function drmejia_img_srcset( $name, $widths ) {
+    $base = get_template_directory_uri() . '/assets/img/' . $name . '-';
+    return implode( ', ', array_map( function ( $w ) use ( $base ) {
+        return $base . $w . '.webp ' . $w . 'w';
+    }, $widths ) );
+}
+
+/**
  * URL of a service page by path, or the fallback while that page is unpublished
  * (so links never go through a redirect).
  */
