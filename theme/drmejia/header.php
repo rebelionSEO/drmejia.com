@@ -51,15 +51,15 @@
  */
 function drmejia_default_nav() {
     $items = array(
-        '/'                         => __( 'Inicio', 'drmejia' ),
-        '/servicios/asesoria-genetica/' => __( 'Consulta genética', 'drmejia' ),
-        '/tamizaje/'                => __( 'Tamizaje neonatal', 'drmejia' ),
-        '/adn-fetal/'               => __( 'ADN fetal', 'drmejia' ),
-        '/contacto/'                => __( 'Contacto', 'drmejia' ),
+        home_url( '/' )          => __( 'Inicio', 'drmejia' ),
+        drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ) => __( 'Consulta genética', 'drmejia' ),
+        home_url( '/tamizaje/' ) => __( 'Tamizaje neonatal', 'drmejia' ),
+        home_url( '/adn-fetal/' ) => __( 'ADN fetal', 'drmejia' ),
+        home_url( '/contacto/' ) => __( 'Contacto', 'drmejia' ),
     );
     echo '<ul class="nav-links">';
-    foreach ( $items as $path => $label ) {
-        printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( $path ) ), esc_html( $label ) );
+    foreach ( $items as $url => $label ) {
+        printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
     }
     echo '</ul>';
 }

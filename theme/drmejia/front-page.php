@@ -118,7 +118,7 @@ get_header();
                 'icon'     => 'dna',
                 'title'    => __( 'Consulta de genética', 'drmejia' ),
                 'desc'     => __( 'Historia clínica, examen físico y árbol familiar. Primera consulta: 1 hora. Niños, adultos, embarazadas y parejas.', 'drmejia' ),
-                'href'     => home_url( '/servicios/asesoria-genetica/' ),
+                'href'     => drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ),
                 'featured' => true,
             ),
             array(
@@ -139,7 +139,7 @@ get_header();
                 'icon'     => 'stethoscope',
                 'title'    => __( 'Pediatría y vacunas', 'drmejia' ),
                 'desc'     => __( 'Consultas pediátricas, seguimiento del crecimiento y desarrollo, y aplicación de vacunas.', 'drmejia' ),
-                'href'     => home_url( '/servicios/consulta-pediatrica/' ),
+                'href'     => drmejia_service_url( 'servicios/consulta-pediatrica', '/servicios/#pediatria' ),
                 'featured' => false,
             ),
         );

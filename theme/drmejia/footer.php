@@ -16,10 +16,10 @@
             <div>
                 <h4><?php esc_html_e( 'Servicios', 'drmejia' ); ?></h4>
                 <ul>
-                    <li><a href="<?php echo esc_url( home_url( '/servicios/asesoria-genetica/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>"><?php esc_html_e( 'Tamizaje neonatal', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/adn-fetal/' ) ); ?>"><?php esc_html_e( 'ADN fetal (NIPT)', 'drmejia' ); ?></a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/servicios/#pediatria' ) ); ?>"><?php esc_html_e( 'Pediatría', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( drmejia_service_url( 'servicios/consulta-pediatrica', '/servicios/#pediatria' ) ); ?>"><?php esc_html_e( 'Pediatría', 'drmejia' ); ?></a></li>
                 </ul>
             </div>
 

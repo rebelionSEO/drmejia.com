@@ -236,6 +236,18 @@ function drmejia_whatsapp_url( $message = '' ) {
 }
 
 /**
+ * URL of a service page by path, or the fallback while that page is unpublished
+ * (so links never go through a redirect).
+ */
+function drmejia_service_url( $path, $fallback ) {
+    $page = get_page_by_path( $path );
+    if ( $page && 'publish' === get_post_status( $page ) ) {
+        return get_permalink( $page );
+    }
+    return home_url( $fallback );
+}
+
+/**
  * Inline SVG icon renderer (Lucide-style minimal set).
  * Avoids extra HTTP requests / icon font dependency.
  */
