@@ -210,6 +210,61 @@ function drmejia_public_schema_without_admin_author( $data ) {
 }
 add_filter( 'rank_math/json_ld', 'drmejia_public_schema_without_admin_author', 99 );
 
+/** The practice as a Physician (address, hours, phone), added to Rank Math's graph on every page. */
+function drmejia_schema_physician( $data ) {
+    if ( ! is_array( $data ) ) {
+        return $data;
+    }
+
+    $logo = wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' );
+    $node = array(
+        '@type'                     => 'Physician',
+        '@id'                       => home_url( '/#physician' ),
+        'name'                      => DRMEJIA_NAME,
+        'url'                       => home_url( '/' ),
+        'medicalSpecialty'          => array( 'Pediatric', 'Genetic' ),
+        'address'                   => array(
+            '@type'           => 'PostalAddress',
+            'streetAddress'   => 'Clínica Perinatal, de los semáforos del Monte de los Olivos, 1c al lago, 1c al este y 20m al sur',
+            'addressLocality' => 'Managua',
+            'addressCountry'  => 'NI',
+        ),
+        'telephone'                 => '+' . DRMEJIA_WHATSAPP,
+        'openingHoursSpecification' => array(
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+                'opens'     => '12:00',
+                'closes'    => '13:00',
+            ),
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+                'opens'     => '15:00',
+                'closes'    => '18:00',
+            ),
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => 'Saturday',
+                'opens'     => '08:00',
+                'closes'    => '12:00',
+            ),
+        ),
+        'sameAs'                    => array(
+            'https://www.facebook.com/doctorgerardomejia',
+            'https://www.tiktok.com/@dr.gmb.gen',
+        ),
+        'availableLanguage'         => 'es',
+    );
+    if ( $logo ) {
+        $node['image'] = $logo;
+    }
+
+    $data['drmejiaPhysician'] = $node;
+    return $data;
+}
+add_filter( 'rank_math/json_ld', 'drmejia_schema_physician', 100 );
+
 /** Redirect author archives whose slug or name would expose an email address. */
 function drmejia_redirect_author_archive() {
     if ( ! is_author() ) {
