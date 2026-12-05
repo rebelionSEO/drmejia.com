@@ -489,6 +489,8 @@ main { display: block; }
     padding: var(--s-8) 0 var(--s-6);
     margin-top: var(--s-9);
 }
+/* The home page ends on the dark CTA band, which should run straight into the footer. */
+.home .site-footer { margin-top: 0; }
 .site-footer a { color: rgba(255, 255, 255, 0.85); }
 .site-footer a:hover { color: #FFF; }
 .footer-grid {

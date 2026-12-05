@@ -38,9 +38,11 @@
     tag.setAttribute('aria-hidden', 'true');
     var cap = document.createElement('p');
     cap.className = 'mx-caption';
+    // Phones and tablets have no hover: the hint says "toque" there, and a tap lights the line (tapFocus).
+    var touch = window.matchMedia('(hover: none)').matches;
     cap.innerHTML = karyo
-        ? '<b>46 cromosomas</b>, ordenados por pares. Pase el cursor por un par.'
-        : '<b>La consulta empieza por el árbol familiar.</b> Pase el cursor por una persona.';
+        ? '<b>46 cromosomas</b>, ordenados por pares. ' + (touch ? 'Toque un par.' : 'Pase el cursor por un par.')
+        : '<b>La consulta empieza por el árbol familiar.</b> ' + (touch ? 'Toque una persona.' : 'Pase el cursor por una persona.');
     [canvas, stage, keep, tag, cap].forEach(function (el) { hero.appendChild(el); });
 
     // Where the text actually ends (block elements span the whole container, their text does not).
@@ -138,4 +140,12 @@
         }
     });
     document.addEventListener('pointerleave', function () { setTimeout(show, 60); });
+    // A tap focuses the scene for 3.5 s (scenes.js); name the person, then hide the tag with the focus.
+    document.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') { return; }
+        var hr = hero.getBoundingClientRect();
+        px = e.clientX - hr.left;
+        py = e.clientY - hr.top;
+        [60, 160, 3600].forEach(function (t) { setTimeout(show, t); });
+    }, { passive: true });
 })();
