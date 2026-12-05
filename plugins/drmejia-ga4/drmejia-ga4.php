@@ -315,13 +315,14 @@ function drmejia_privacy_tools() {
 	}
 	?>
 	<style>
-	#drmejia-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:760px;margin:auto;padding:18px 20px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 10px 40px rgba(16,45,73,.22);font:500 14px/1.5 system-ui,sans-serif}
-	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0 0 14px}#drmejia-consent-actions{display:flex;gap:10px;flex-wrap:wrap}
-	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:9px 16px;font:700 14px system-ui,sans-serif;cursor:pointer}
+	#drmejia-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:760px;margin:auto;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 8px 30px rgba(16,45,73,.2);font:500 13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:16px}
+	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0;flex:1}#drmejia-consent-actions{display:flex;gap:8px;flex-shrink:0}
+	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 	#drmejia-consent-accept{background:#1e5ba8;color:#fff}#drmejia-consent-reject{background:#fff;color:#1e5ba8}
+	@media (max-width:600px){#drmejia-consent{left:8px;right:8px;bottom:8px;padding:10px 12px;flex-direction:column;align-items:stretch;gap:8px;font-size:12.5px}#drmejia-consent-actions button{flex:1;padding:8px 10px}}
 	</style>
 	<div id="drmejia-consent" role="dialog" aria-label="Preferencias de privacidad" aria-live="polite" hidden>
-		<p>Usamos analítica para entender cómo se utiliza este sitio y mejorarlo. No activaremos las cookies de analítica sin su permiso.</p>
+		<p>Usamos cookies de analítica para mejorar el sitio, solo con su permiso.</p>
 		<div id="drmejia-consent-actions">
 			<button id="drmejia-consent-accept" type="button">Aceptar analítica</button>
 			<button id="drmejia-consent-reject" type="button">Continuar sin analítica</button>
