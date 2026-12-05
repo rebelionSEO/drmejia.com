@@ -152,9 +152,15 @@ function drmejia_disable_emoji() {
 add_action( 'init', 'drmejia_disable_emoji' );
 
 /**
- * Keep administrator identities and email addresses out of public Rank Math author data.
+ * Keep email addresses out of public Rank Math author data: an author named by an email, or whose
+ * URL slug was generated from their email. Accounts with a real name (the doctor's) stay public.
  * Static pages are WebPage entries, so they do not need Article or author nodes.
  */
+function drmejia_is_email_derived_user( $user ) {
+    return $user instanceof WP_User &&
+        ( is_email( $user->display_name ) || sanitize_title( $user->user_email ) === $user->user_nicename );
+}
+
 function drmejia_is_private_admin_schema_identity( $id, $name ) {
     if ( is_email( $name ) ) {
         return true;
@@ -164,8 +170,7 @@ function drmejia_is_private_admin_schema_identity( $id, $name ) {
         return false;
     }
 
-    $user = get_user_by( 'slug', $matches[1] );
-    return $user instanceof WP_User && user_can( $user, 'manage_options' );
+    return drmejia_is_email_derived_user( get_user_by( 'slug', $matches[1] ) );
 }
 
 function drmejia_public_schema_without_admin_author( $data ) {
@@ -205,14 +210,68 @@ function drmejia_public_schema_without_admin_author( $data ) {
 }
 add_filter( 'rank_math/json_ld', 'drmejia_public_schema_without_admin_author', 99 );
 
-/** Redirect administrator author archives to avoid exposing private account details. */
+/** The practice as a Physician (address, hours, phone), added to Rank Math's graph on every page. */
+function drmejia_schema_physician( $data ) {
+    if ( ! is_array( $data ) ) {
+        return $data;
+    }
+
+    $logo = wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' );
+    $node = array(
+        '@type'                     => 'Physician',
+        '@id'                       => home_url( '/#physician' ),
+        'name'                      => DRMEJIA_NAME,
+        'url'                       => home_url( '/' ),
+        'medicalSpecialty'          => array( 'Pediatric', 'Genetic' ),
+        'address'                   => array(
+            '@type'           => 'PostalAddress',
+            'streetAddress'   => 'Clínica Perinatal, de los semáforos del Monte de los Olivos, 1c al lago, 1c al este y 20m al sur',
+            'addressLocality' => 'Managua',
+            'addressCountry'  => 'NI',
+        ),
+        'telephone'                 => '+' . DRMEJIA_WHATSAPP,
+        'openingHoursSpecification' => array(
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+                'opens'     => '12:00',
+                'closes'    => '13:00',
+            ),
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+                'opens'     => '15:00',
+                'closes'    => '18:00',
+            ),
+            array(
+                '@type'     => 'OpeningHoursSpecification',
+                'dayOfWeek' => 'Saturday',
+                'opens'     => '08:00',
+                'closes'    => '12:00',
+            ),
+        ),
+        'sameAs'                    => array(
+            'https://www.facebook.com/doctorgerardomejia',
+            'https://www.tiktok.com/@dr.gmb.gen',
+        ),
+        'availableLanguage'         => 'es',
+    );
+    if ( $logo ) {
+        $node['image'] = $logo;
+    }
+
+    $data['drmejiaPhysician'] = $node;
+    return $data;
+}
+add_filter( 'rank_math/json_ld', 'drmejia_schema_physician', 100 );
+
+/** Redirect author archives whose slug or name would expose an email address. */
 function drmejia_redirect_author_archive() {
     if ( ! is_author() ) {
         return;
     }
 
-    $author = get_queried_object();
-    if ( ! $author instanceof WP_User || ! user_can( $author, 'manage_options' ) ) {
+    if ( ! drmejia_is_email_derived_user( get_queried_object() ) ) {
         return;
     }
 
@@ -233,6 +292,28 @@ function drmejia_whatsapp_url( $message = '' ) {
         $url .= '?text=' . rawurlencode( $message );
     }
     return $url;
+}
+
+/**
+ * srcset for a right-sized image bundled in assets/img as <name>-<width>.webp.
+ */
+function drmejia_img_srcset( $name, $widths ) {
+    $base = get_template_directory_uri() . '/assets/img/' . $name . '-';
+    return implode( ', ', array_map( function ( $w ) use ( $base ) {
+        return $base . $w . '.webp ' . $w . 'w';
+    }, $widths ) );
+}
+
+/**
+ * URL of a service page by path, or the fallback while that page is unpublished
+ * (so links never go through a redirect).
+ */
+function drmejia_service_url( $path, $fallback ) {
+    $page = get_page_by_path( $path );
+    if ( $page && 'publish' === get_post_status( $page ) ) {
+        return get_permalink( $page );
+    }
+    return home_url( $fallback );
 }
 
 /**
@@ -268,3 +349,21 @@ function drmejia_icon( $name, $size = 16 ) {
         $path
     );
 }
+
+/** Regional metadata for the Spanish-language public site. */
+add_action( 'wp', function () {
+    add_filter( 'language_attributes', function ( $attributes ) {
+        return str_replace( 'lang="es-CO"', 'lang="es-NI"', $attributes );
+    } );
+    add_filter( 'rank_math/opengraph/facebook/og_locale', function () {
+        return 'es_NI';
+    } );
+    add_filter( 'rank_math/schema/validated_data', function ( $entities ) {
+        foreach ( $entities as $key => $entity ) {
+            if ( isset( $entity['inLanguage'] ) ) {
+                $entities[ $key ]['inLanguage'] = 'es-NI';
+            }
+        }
+        return $entities;
+    }, 100 );
+} );

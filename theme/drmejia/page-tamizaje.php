@@ -176,7 +176,7 @@ get_header();
         $kpis = array(
             array( 'l' => __( 'Momento recomendado', 'drmejia' ),  'v' => __( 'Primera semana de vida', 'drmejia' ) ),
             array( 'l' => __( 'Procedimiento', 'drmejia' ),  'v' => __( 'Prueba del talón', 'drmejia' ) ),
-            array( 'l' => __( 'Resultados', 'drmejia' ),     'v' => __( '10 – 14 días', 'drmejia' ) ),
+            array( 'l' => __( 'Resultados', 'drmejia' ),     'v' => __( 'Alrededor de 7 a 15 días desde la toma de muestra, sin fecha exacta garantizada.', 'drmejia' ) ),
             array( 'l' => __( 'Incluye', 'drmejia' ),        'v' => __( 'Consulta de interpretación', 'drmejia' ) ),
         );
         ?>
@@ -262,7 +262,7 @@ get_header();
         <?php
         $steps = array(
             array( 'n' => '1', 'title' => __( 'Consulta inicial', 'drmejia' ),         'desc' => __( 'Conversación con los padres y evaluación del recién nacido.', 'drmejia' ) ),
-            array( 'n' => '2', 'title' => __( 'Toma de muestra', 'drmejia' ),          'desc' => __( 'Unas gotas de sangre del talón del bebé. Procedimiento rápido y prácticamente exento de complicaciones.', 'drmejia' ) ),
+            array( 'n' => '2', 'title' => __( 'Toma de muestra', 'drmejia' ),          'desc' => __( 'Cinco gotas de sangre del talón del bebé. Procedimiento rápido y prácticamente exento de complicaciones.', 'drmejia' ) ),
             array( 'n' => '3', 'title' => __( 'Análisis de laboratorio', 'drmejia' ),  'desc' => __( 'Se analizan múltiples marcadores metabólicos, hormonales y genéticos.', 'drmejia' ) ),
             array( 'n' => '4', 'title' => __( 'Entrega e interpretación', 'drmejia' ), 'desc' => __( 'Consulta dedicada para revisar los resultados y, si es necesario, plan de seguimiento.', 'drmejia' ) ),
         );
@@ -365,7 +365,7 @@ get_header();
         $faqs = array(
             array( 'q' => __( '¿Es doloroso para el bebé?', 'drmejia' ),               'a' => __( 'Es una punción muy pequeña en el talón. La molestia es mínima y momentánea.', 'drmejia' ) ),
             array( 'q' => __( '¿Cuándo debe realizarse?', 'drmejia' ),                 'a' => __( 'Se recomienda tomar la muestra durante la primera semana de vida. Si no fue posible, puede realizarse durante el primer mes. Si el bebé ya cumplió un mes, consulte al Dr. Mejía para recibir orientación.', 'drmejia' ) ),
-            array( 'q' => __( '¿Cuánto tiempo toman los resultados?', 'drmejia' ),     'a' => __( 'Entre 10 y 14 días. Si hay un hallazgo que requiere atención inmediata, contactamos a la familia antes.', 'drmejia' ) ),
+            array( 'q' => __( '¿Cuánto tiempo toman los resultados?', 'drmejia' ),     'a' => __( 'Alrededor de 7 a 15 días desde la toma de muestra, sin fecha exacta garantizada. Si hay un hallazgo que requiere atención inmediata, contactamos a la familia antes.', 'drmejia' ) ),
             array( 'q' => __( '¿Qué enfermedades detecta?', 'drmejia' ),               'a' => __( 'Hipotiroidismo congénito, hiperplasia suprarrenal, fenilcetonuria, galactosemia, fibrosis quística y otras condiciones metabólicas y genéticas según el panel.', 'drmejia' ) ),
             array( 'q' => __( '¿Qué pasa si el resultado es positivo?', 'drmejia' ),   'a' => __( 'Programamos una consulta extendida para confirmar con estudios adicionales y diseñar el plan de tratamiento. Detectarlo a tiempo permite resultados muy favorables.', 'drmejia' ) ),
             array( 'q' => __( '¿Es necesario si mi bebé parece sano?', 'drmejia' ),    'a' => __( 'Sí. La gran mayoría de las enfermedades que detecta no presentan síntomas al nacer. Por eso el tamizaje es preventivo y universal.', 'drmejia' ) ),

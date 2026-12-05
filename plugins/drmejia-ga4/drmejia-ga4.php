@@ -135,25 +135,25 @@ add_filter( 'rank_math/opengraph/facebook/og_description', 'drmejia_rank_math_de
 add_filter( 'rank_math/opengraph/twitter/twitter_description', 'drmejia_rank_math_description', 20 );
 
 function drmejia_social_image( $image ) {
-	// El artículo neonatal usa su imagen social de Rank Math.
-	if ( is_single( 56 ) ) {
+	// Los artículos publicados usan su imagen social de Rank Math.
+	if ( is_single( array( 56, 118, 129, 130 ) ) ) {
 		return $image;
 	}
-	return plugins_url( 'assets/drmejia-social.png', __FILE__ );
+	return plugins_url( 'assets/drmejia-social.jpg', __FILE__ );
 }
 add_filter( 'rank_math/opengraph/facebook/og_image', 'drmejia_social_image', 20 );
 add_filter( 'rank_math/opengraph/twitter/twitter_image', 'drmejia_social_image', 20 );
 
 function drmejia_social_image_meta() {
-	if ( is_admin() || is_single( 56 ) ) {
+	if ( is_admin() || is_single( array( 56, 118, 129, 130 ) ) ) {
 		return;
 	}
-	$image = plugins_url( 'assets/drmejia-social.png', __FILE__ );
+	$image = plugins_url( 'assets/drmejia-social.jpg', __FILE__ );
 	?>
 	<meta property="og:image" content="<?php echo esc_url( $image ); ?>">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:type" content="image/png">
+	<meta property="og:image:type" content="image/jpeg">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
 	<?php
@@ -315,10 +315,11 @@ function drmejia_privacy_tools() {
 	}
 	?>
 	<style>
-	#drmejia-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:760px;margin:auto;padding:18px 20px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 10px 40px rgba(16,45,73,.22);font:500 14px/1.5 system-ui,sans-serif}
-	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0 0 14px}#drmejia-consent-actions{display:flex;gap:10px;flex-wrap:wrap}
-	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:9px 16px;font:700 14px system-ui,sans-serif;cursor:pointer}
+	#drmejia-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:920px;margin:auto;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 8px 30px rgba(16,45,73,.2);font:500 13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:16px}
+	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0;flex:1}#drmejia-consent-actions{display:flex;gap:8px;flex-shrink:0}
+	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 	#drmejia-consent-accept{background:#1e5ba8;color:#fff}#drmejia-consent-reject{background:#fff;color:#1e5ba8}
+	@media (max-width:600px){#drmejia-consent{left:8px;right:8px;bottom:8px;padding:10px 12px;flex-direction:column;align-items:stretch;gap:8px;font-size:12.5px}#drmejia-consent-actions button{flex:1;padding:8px 10px}}
 	</style>
 	<div id="drmejia-consent" role="dialog" aria-label="Preferencias de privacidad" aria-live="polite" hidden>
 		<p>Usamos analítica para entender cómo se utiliza este sitio y mejorarlo. No activaremos las cookies de analítica sin su permiso.</p>

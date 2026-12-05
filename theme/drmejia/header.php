@@ -14,7 +14,12 @@
     <div class="container">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" aria-label="<?php echo esc_attr( sprintf( __( 'Inicio — %s', 'drmejia' ), DRMEJIA_NAME ) ); ?>">
             <?php if ( has_custom_logo() ) : ?>
-                <?php echo wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'brand-logo-image', 'alt' => DRMEJIA_NAME . ' — Genética médica y pediatría', 'loading' => 'eager' ) ); ?>
+                <?php // Right-sized copies of the custom logo (displayed at 150–184px), see assets/img. ?>
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-principal-368.webp' ); ?>"
+                     srcset="<?php echo esc_attr( drmejia_img_srcset( 'logo-principal', array( 184, 368, 552 ) ) ); ?>"
+                     sizes="(max-width: 1160px) 154px, 184px" width="184" height="105"
+                     class="brand-logo-image" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>"
+                     loading="eager" decoding="async" fetchpriority="high">
             <?php else : ?>
                 <span class="monogram" aria-hidden="true">GM</span>
                 <span><?php echo esc_html( DRMEJIA_NAME_SHORT ); ?></span>
@@ -51,15 +56,15 @@
  */
 function drmejia_default_nav() {
     $items = array(
-        '/'                         => __( 'Inicio', 'drmejia' ),
-        '/servicios/asesoria-genetica/' => __( 'Consulta genética', 'drmejia' ),
-        '/tamizaje/'                => __( 'Tamizaje neonatal', 'drmejia' ),
-        '/adn-fetal/'               => __( 'ADN fetal', 'drmejia' ),
-        '/contacto/'                => __( 'Contacto', 'drmejia' ),
+        home_url( '/' )          => __( 'Inicio', 'drmejia' ),
+        drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ) => __( 'Consulta genética', 'drmejia' ),
+        home_url( '/tamizaje/' ) => __( 'Tamizaje neonatal', 'drmejia' ),
+        home_url( '/adn-fetal/' ) => __( 'ADN fetal', 'drmejia' ),
+        home_url( '/contacto/' ) => __( 'Contacto', 'drmejia' ),
     );
     echo '<ul class="nav-links">';
-    foreach ( $items as $path => $label ) {
-        printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( $path ) ), esc_html( $label ) );
+    foreach ( $items as $url => $label ) {
+        printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
     }
     echo '</ul>';
 }
