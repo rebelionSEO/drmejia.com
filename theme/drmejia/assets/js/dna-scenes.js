@@ -497,27 +497,33 @@
         var textColumn = type.keepOut ? section.querySelector(type.keepOut) : null;
         var gl, loc = {}, count = 0;
 
-        function compile(kind, src) {
-            var sh = gl.createShader(kind);
-            gl.shaderSource(sh, src);
-            gl.compileShader(sh);
-            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-                throw new Error(gl.getShaderInfoLog(sh));
-            }
-            return sh;
+        // Compile and link without asking for the result, so the driver can work in the background
+        // while the particles are built; the status is read in a later idle slot (setupGL).
+        var program = null, shaders = [];
+        function contextGL() {
+            gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+            return !!gl;
+        }
+        function compileGL() {
+            gl.getExtension('KHR_parallel_shader_compile');
+            program = gl.createProgram();
+            [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (k) {
+                var sh = gl.createShader(k[0]);
+                gl.shaderSource(sh, k[1]);
+                gl.compileShader(sh);
+                gl.attachShader(program, sh);
+                shaders.push(sh);
+            });
+            gl.linkProgram(program);
+            return true;
         }
 
         function setupGL(data) {
-            gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
             if (!gl) {
                 return false;
             }
-            var program = gl.createProgram();
-            gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
-            gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
-            gl.linkProgram(program);
             if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-                throw new Error(gl.getProgramInfoLog(program));
+                throw new Error(gl.getProgramInfoLog(program) || shaders.map(function (sh) { return gl.getShaderInfoLog(sh); }).join(' '));
             }
             gl.useProgram(program);
 
@@ -683,10 +689,20 @@
         }
 
         // Setup runs in two idle slots: build the particles first, then compile and upload.
+        // Setup runs in four idle slots (GL context, shaders, particles, GL buffers and first frame),
+        // so no single task holds the main thread for long on a slow phone.
         function start() {
-            var data = new Float32Array(type.build(makeRandom(20), themeColors()));
+            if (!contextGL()) {
+                return;
+            }
             idle(function () {
-                begin(data);
+                compileGL();
+                idle(function () {
+                    var data = new Float32Array(type.build(makeRandom(20), themeColors()));
+                    idle(function () {
+                        begin(data);
+                    });
+                });
             });
         }
 
