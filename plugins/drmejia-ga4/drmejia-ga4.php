@@ -322,7 +322,7 @@ function drmejia_privacy_tools() {
 	@media (max-width:600px){#drmejia-consent{left:8px;right:8px;bottom:8px;padding:10px 12px;flex-direction:column;align-items:stretch;gap:8px;font-size:12.5px}#drmejia-consent-actions button{flex:1;padding:8px 10px}}
 	</style>
 	<div id="drmejia-consent" role="dialog" aria-label="Preferencias de privacidad" aria-live="polite" hidden>
-		<p>Usamos cookies de analítica para mejorar el sitio, solo con su permiso.</p>
+		<p>Usamos analítica para entender cómo se utiliza este sitio y mejorarlo. No activaremos las cookies de analítica sin su permiso.</p>
 		<div id="drmejia-consent-actions">
 			<button id="drmejia-consent-accept" type="button">Aceptar analítica</button>
 			<button id="drmejia-consent-reject" type="button">Continuar sin analítica</button>
