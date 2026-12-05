@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dr. Mejía Motion
  * Description: Motion for the inner pages: scroll reveals, mouse effects and each page's own animation. The theme is untouched; deactivate the plugin to return to the static pages.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Dr. Gerardo Mejía
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DRMEJIA_MOTION_VERSION', '1.0.2' );
+define( 'DRMEJIA_MOTION_VERSION', '1.0.3' );
 
 /**
  * Enqueue the motion layer on the site's pages (not the homepage, which has its own motion in the
