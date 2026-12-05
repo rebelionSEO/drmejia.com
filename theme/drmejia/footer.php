@@ -14,7 +14,7 @@
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Servicios', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Servicios', 'drmejia' ); ?></p>
                 <ul>
                     <li><a href="<?php echo esc_url( drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>"><?php esc_html_e( 'Tamizaje neonatal', 'drmejia' ); ?></a></li>
@@ -24,7 +24,7 @@
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Información', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Información', 'drmejia' ); ?></p>
                 <ul>
                     <li><a href="<?php echo esc_url( home_url( '/sobre/' ) ); ?>"><?php esc_html_e( 'Sobre el Dr. Mejía', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/medios/' ) ); ?>"><?php esc_html_e( 'Medios', 'drmejia' ); ?></a></li>
@@ -37,7 +37,7 @@
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Contacto', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Contacto', 'drmejia' ); ?></p>
                 <ul>
                     <li><a href="<?php echo esc_url( drmejia_whatsapp_url() ); ?>" rel="noopener" target="_blank"><?php echo esc_html( DRMEJIA_PHONE_DISPLAY ); ?></a></li>
                     <li><?php echo esc_html( DRMEJIA_PHONE_CLINIC_DISPLAY ); ?></li>

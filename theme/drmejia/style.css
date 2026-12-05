@@ -498,7 +498,7 @@ main { display: block; }
     padding-bottom: var(--s-6);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.footer-grid h4 { color: #FFF; margin-bottom: var(--s-3); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.footer-grid .h4 { color: #FFF; margin-bottom: var(--s-3); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .footer-bottom {
     padding-top: var(--s-5);
