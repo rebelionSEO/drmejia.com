@@ -315,7 +315,7 @@ function drmejia_privacy_tools() {
 	}
 	?>
 	<style>
-	#drmejia-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:760px;margin:auto;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 8px 30px rgba(16,45,73,.2);font:500 13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:16px}
+	#drmejia-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:920px;margin:auto;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 8px 30px rgba(16,45,73,.2);font:500 13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:16px}
 	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0;flex:1}#drmejia-consent-actions{display:flex;gap:8px;flex-shrink:0}
 	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 	#drmejia-consent-accept{background:#1e5ba8;color:#fff}#drmejia-consent-reject{background:#fff;color:#1e5ba8}
