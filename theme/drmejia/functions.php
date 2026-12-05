@@ -268,3 +268,21 @@ function drmejia_icon( $name, $size = 16 ) {
         $path
     );
 }
+
+/** Regional metadata for the Spanish-language public site. */
+add_action( 'wp', function () {
+    add_filter( 'language_attributes', function ( $attributes ) {
+        return str_replace( 'lang="es-CO"', 'lang="es-NI"', $attributes );
+    } );
+    add_filter( 'rank_math/opengraph/facebook/og_locale', function () {
+        return 'es_NI';
+    } );
+    add_filter( 'rank_math/schema/validated_data', function ( $entities ) {
+        foreach ( $entities as $key => $entity ) {
+            if ( isset( $entity['inLanguage'] ) ) {
+                $entities[ $key ]['inLanguage'] = 'es-NI';
+            }
+        }
+        return $entities;
+    }, 100 );
+} );

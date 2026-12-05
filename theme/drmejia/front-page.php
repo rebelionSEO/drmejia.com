@@ -124,7 +124,7 @@ get_header();
             array(
                 'icon'     => 'baby',
                 'title'    => __( 'Tamizaje neonatal', 'drmejia' ),
-                'desc'     => __( 'Prueba del talón para detectar riesgo de enfermedades metabólicas. Ideal entre las 48 y 72 horas de vida.', 'drmejia' ),
+                'desc'     => __( 'Prueba del talón para detectar riesgo de enfermedades metabólicas. La toma se recomienda durante la primera semana de vida.', 'drmejia' ),
                 'href'     => home_url( '/tamizaje/' ),
                 'featured' => false,
             ),
@@ -176,7 +176,7 @@ get_header();
                 <ul class="check-list" style="margin-bottom: 32px;">
                     <li><?php esc_html_e( 'Detecta riesgo de enfermedades metabólicas y endocrinas tratables', 'drmejia' ); ?></li>
                     <li><?php esc_html_e( 'Procedimiento simple: una toma de sangre del talón del bebé', 'drmejia' ); ?></li>
-                    <li><?php esc_html_e( 'Ideal entre las 48 y 72 horas de vida; resultados en 10 a 14 días', 'drmejia' ); ?></li>
+                    <li><?php esc_html_e( 'Resultados: alrededor de 7 a 15 días desde la toma de muestra, sin fecha exacta garantizada.', 'drmejia' ); ?></li>
                     <li><?php esc_html_e( 'Acompañamiento médico durante todo el proceso', 'drmejia' ); ?></li>
                 </ul>
                 <a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>" class="btn btn-primary">
@@ -285,7 +285,7 @@ get_header();
             ),
             array(
                 'q' => __( '¿Cómo agendo una cita?', 'drmejia' ),
-                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o con el formulario de contacto. Las citas se confirman llamando a la clínica.', 'drmejia' ),
+                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o con el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ),
             ),
             array(
                 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),

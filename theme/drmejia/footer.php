@@ -19,7 +19,7 @@
                     <li><a href="<?php echo esc_url( home_url( '/servicios/asesoria-genetica/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>"><?php esc_html_e( 'Tamizaje neonatal', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/adn-fetal/' ) ); ?>"><?php esc_html_e( 'ADN fetal (NIPT)', 'drmejia' ); ?></a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Todos los servicios', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/servicios/#pediatria' ) ); ?>"><?php esc_html_e( 'Pediatría', 'drmejia' ); ?></a></li>
                 </ul>
             </div>
 
@@ -30,6 +30,8 @@
                     <li><a href="<?php echo esc_url( home_url( '/medios/' ) ); ?>"><?php esc_html_e( 'Medios', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>"><?php esc_html_e( 'Preguntas frecuentes', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'drmejia' ); ?></a></li>
+                    <li><a href="https://www.facebook.com/doctorgerardomejia" rel="me">Facebook del Dr. Mejía</a></li>
+                    <li><a href="https://www.tiktok.com/@dr.gmb.gen" rel="me">TikTok del Dr. Mejía</a></li>
                 </ul>
             </div>
 

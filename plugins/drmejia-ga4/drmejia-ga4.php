@@ -135,8 +135,8 @@ add_filter( 'rank_math/opengraph/facebook/og_description', 'drmejia_rank_math_de
 add_filter( 'rank_math/opengraph/twitter/twitter_description', 'drmejia_rank_math_description', 20 );
 
 function drmejia_social_image( $image ) {
-	// El artículo neonatal usa su imagen social de Rank Math.
-	if ( is_single( 56 ) ) {
+	// Los artículos publicados usan su imagen social de Rank Math.
+	if ( is_single( array( 56, 118, 129, 130 ) ) ) {
 		return $image;
 	}
 	return plugins_url( 'assets/drmejia-social.png', __FILE__ );
@@ -145,7 +145,7 @@ add_filter( 'rank_math/opengraph/facebook/og_image', 'drmejia_social_image', 20 
 add_filter( 'rank_math/opengraph/twitter/twitter_image', 'drmejia_social_image', 20 );
 
 function drmejia_social_image_meta() {
-	if ( is_admin() || is_single( 56 ) ) {
+	if ( is_admin() || is_single( array( 56, 118, 129, 130 ) ) ) {
 		return;
 	}
 	$image = plugins_url( 'assets/drmejia-social.png', __FILE__ );
