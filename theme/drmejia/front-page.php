@@ -165,7 +165,6 @@ get_header();
             <div class="placeholder-block mint" role="img" aria-label="<?php esc_attr_e( 'Huella de un recién nacido con los costados del talón marcados: ahí se toma la muestra de la prueba del talón.', 'drmejia' ); ?>">
                 <!-- Newborn footprint with the heel-prick sites, drawn by assets/js/dna-scenes.js -->
                 <canvas class="dna-scene" data-scene="footprint" aria-hidden="true"></canvas>
-                <span class="placeholder-tag"><?php esc_html_e( 'prueba del talón · recién nacido', 'drmejia' ); ?></span>
             </div>
             <div>
                 <span class="eyebrow" style="margin-bottom: 20px; display: inline-flex;"><?php esc_html_e( 'Estudio preventivo', 'drmejia' ); ?></span>
