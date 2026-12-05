@@ -343,7 +343,7 @@ main { display: block; }
 @media (max-width: 900px) {
     .nav-links { display: none; }
     .nav-toggle { display: inline-flex; }
-    .nav-actions .btn { padding: 10px 16px; font-size: 13px; }
+    .nav-actions .btn { padding: 10px 16px; font-size: 13px; min-height: 44px; }
 }
 
 /* ==========================================================================
@@ -512,7 +512,13 @@ main { display: block; }
 }
 
 @media (max-width: 900px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    /* Logo and blurb on their own row, the three link columns under it. */
+    .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .footer-grid > :first-child { grid-column: 1 / -1; }
+    /* 44px touch targets */
+    .footer-grid ul { gap: 0; }
+    .footer-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 600px) {
     .footer-grid { grid-template-columns: 1fr; }
@@ -600,6 +606,9 @@ main { display: block; }
     transition: color 0.15s ease;
 }
 .btn-link:hover { color: var(--brand-deep); }
+@media (max-width: 900px) {
+    .btn-link { min-height: 44px; }
+}
 
 /* ==========================================================================
    TELECONSULT BANNER (top)
