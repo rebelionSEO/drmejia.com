@@ -3,7 +3,7 @@ Theme Name: Dr. Mejía
 Theme URI: https://drmejia.com
 Author: Gera Mejía
 Description: Tema personalizado para Dr. Gerardo Mejía — pediatra y genetista clínico. Diseño médico moderno, ES/EN, mobile-first.
-Version: 0.3.5
+Version: 0.3.7
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -343,7 +343,7 @@ main { display: block; }
 @media (max-width: 900px) {
     .nav-links { display: none; }
     .nav-toggle { display: inline-flex; }
-    .nav-actions .btn { padding: 10px 16px; font-size: 13px; }
+    .nav-actions .btn { padding: 10px 16px; font-size: 13px; min-height: 44px; }
 }
 
 /* ==========================================================================
@@ -464,9 +464,11 @@ main { display: block; }
 
 @media (max-width: 900px) {
     .hero { padding-top: 40px; padding-bottom: 56px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-portrait-wrap { order: -1; width: 100%; max-width: 560px; margin: 0 auto; }
-    .hero-visual { aspect-ratio: 2 / 1; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; position: relative; }
+    /* Phones and tablets: the text comes first and the helix sits behind it. The box that places
+       the helix covers the text column instead of taking a row of its own above it. */
+    .hero-portrait-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .hero-visual { aspect-ratio: auto; height: 100%; }
     .hero-floating-card { display: none; }
 }
 
@@ -487,6 +489,8 @@ main { display: block; }
     padding: var(--s-8) 0 var(--s-6);
     margin-top: var(--s-9);
 }
+/* The home page ends on the dark CTA band, which should run straight into the footer. */
+.home .site-footer { margin-top: 0; }
 .site-footer a { color: rgba(255, 255, 255, 0.85); }
 .site-footer a:hover { color: #FFF; }
 .footer-grid {
@@ -496,7 +500,7 @@ main { display: block; }
     padding-bottom: var(--s-6);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.footer-grid h4 { color: #FFF; margin-bottom: var(--s-3); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.footer-grid .h4 { color: #FFF; margin-bottom: var(--s-3); font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .footer-bottom {
     padding-top: var(--s-5);
@@ -510,7 +514,13 @@ main { display: block; }
 }
 
 @media (max-width: 900px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    /* Logo and blurb on their own row, the three link columns under it. */
+    .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .footer-grid > :first-child { grid-column: 1 / -1; }
+    /* 44px touch targets */
+    .footer-grid ul { gap: 0; }
+    .footer-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 600px) {
     .footer-grid { grid-template-columns: 1fr; }
@@ -598,6 +608,9 @@ main { display: block; }
     transition: color 0.15s ease;
 }
 .btn-link:hover { color: var(--brand-deep); }
+@media (max-width: 900px) {
+    .btn-link { min-height: 44px; }
+}
 
 /* ==========================================================================
    TELECONSULT BANNER (top)

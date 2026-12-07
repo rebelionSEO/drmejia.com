@@ -118,13 +118,13 @@ get_header();
                 'icon'     => 'dna',
                 'title'    => __( 'Consulta de genética', 'drmejia' ),
                 'desc'     => __( 'Historia clínica, examen físico y árbol familiar. Primera consulta: 1 hora. Niños, adultos, embarazadas y parejas.', 'drmejia' ),
-                'href'     => home_url( '/servicios/asesoria-genetica/' ),
+                'href'     => drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ),
                 'featured' => true,
             ),
             array(
                 'icon'     => 'baby',
                 'title'    => __( 'Tamizaje neonatal', 'drmejia' ),
-                'desc'     => __( 'Prueba del talón para detectar riesgo de enfermedades metabólicas. Ideal entre las 48 y 72 horas de vida.', 'drmejia' ),
+                'desc'     => __( 'Prueba del talón para detectar riesgo de enfermedades metabólicas. La toma se recomienda durante la primera semana de vida.', 'drmejia' ),
                 'href'     => home_url( '/tamizaje/' ),
                 'featured' => false,
             ),
@@ -139,7 +139,7 @@ get_header();
                 'icon'     => 'stethoscope',
                 'title'    => __( 'Pediatría y vacunas', 'drmejia' ),
                 'desc'     => __( 'Consultas pediátricas, seguimiento del crecimiento y desarrollo, y aplicación de vacunas.', 'drmejia' ),
-                'href'     => home_url( '/servicios/consulta-pediatrica/' ),
+                'href'     => drmejia_service_url( 'servicios/consulta-pediatrica', '/servicios/#pediatria' ),
                 'featured' => false,
             ),
         );
@@ -165,7 +165,6 @@ get_header();
             <div class="placeholder-block mint" role="img" aria-label="<?php esc_attr_e( 'Huella de un recién nacido con los costados del talón marcados: ahí se toma la muestra de la prueba del talón.', 'drmejia' ); ?>">
                 <!-- Newborn footprint with the heel-prick sites, drawn by assets/js/dna-scenes.js -->
                 <canvas class="dna-scene" data-scene="footprint" aria-hidden="true"></canvas>
-                <span class="placeholder-tag"><?php esc_html_e( 'prueba del talón · recién nacido', 'drmejia' ); ?></span>
             </div>
             <div>
                 <span class="eyebrow" style="margin-bottom: 20px; display: inline-flex;"><?php esc_html_e( 'Estudio preventivo', 'drmejia' ); ?></span>
@@ -176,7 +175,7 @@ get_header();
                 <ul class="check-list" style="margin-bottom: 32px;">
                     <li><?php esc_html_e( 'Detecta riesgo de enfermedades metabólicas y endocrinas tratables', 'drmejia' ); ?></li>
                     <li><?php esc_html_e( 'Procedimiento simple: una toma de sangre del talón del bebé', 'drmejia' ); ?></li>
-                    <li><?php esc_html_e( 'Ideal entre las 48 y 72 horas de vida; resultados en 10 a 14 días', 'drmejia' ); ?></li>
+                    <li><?php esc_html_e( 'Resultados: alrededor de 7 a 15 días desde la toma de muestra, sin fecha exacta garantizada.', 'drmejia' ); ?></li>
                     <li><?php esc_html_e( 'Acompañamiento médico durante todo el proceso', 'drmejia' ); ?></li>
                 </ul>
                 <a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>" class="btn btn-primary">
@@ -236,7 +235,7 @@ get_header();
     <div class="container">
         <div class="split-grid">
             <figure class="home-bio-portrait">
-                <?php echo wp_get_attachment_image( 92, 'full', false, array( 'class' => 'home-bio-portrait__image', 'alt' => __( 'Dr. Gerardo Mejía Baltodano, pediatra y genetista', 'drmejia' ), 'loading' => 'lazy', 'decoding' => 'async' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <?php echo wp_get_attachment_image( 92, 'full', false, array( 'class' => 'home-bio-portrait__image', 'src' => get_template_directory_uri() . '/assets/img/dr-gerardo-mejia-720.webp', 'srcset' => drmejia_img_srcset( 'dr-gerardo-mejia', array( 480, 720, 951 ) ), 'sizes' => '(max-width: 600px) 82vw, 455px', 'alt' => __( 'Dr. Gerardo Mejía Baltodano, pediatra y genetista', 'drmejia' ), 'loading' => 'lazy', 'decoding' => 'async' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             </figure>
             <div>
                 <span class="eyebrow" style="margin-bottom: 20px; display: inline-flex;"><?php esc_html_e( 'Sobre el doctor', 'drmejia' ); ?></span>
@@ -285,7 +284,7 @@ get_header();
             ),
             array(
                 'q' => __( '¿Cómo agendo una cita?', 'drmejia' ),
-                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o con el formulario de contacto. Las citas se confirman llamando a la clínica.', 'drmejia' ),
+                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o con el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ),
             ),
             array(
                 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),

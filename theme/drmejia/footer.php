@@ -5,7 +5,7 @@
         <div class="footer-grid">
             <div>
                 <a class="footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( 'Inicio — ' . DRMEJIA_NAME ); ?>">
-                    <img src="<?php echo esc_url( content_url( '/uploads/2026/10/GMB_logo_blanco_transparente_2000.png' ) ); ?>" width="2000" height="1143" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>" loading="lazy" decoding="async">
+                    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/logo-blanco-500.webp' ); ?>" srcset="<?php echo esc_attr( drmejia_img_srcset( 'logo-blanco', array( 250, 500 ) ) ); ?>" sizes="250px" width="250" height="143" alt="<?php echo esc_attr( DRMEJIA_NAME . ' — Genética médica y pediatría' ); ?>" loading="lazy" decoding="async">
                 </a>
                 <p style="font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.7); max-width: 320px;">
                     <?php esc_html_e( 'Genética médica y pediatría en Clínica Perinatal, Managua.', 'drmejia' ); ?>
@@ -14,27 +14,30 @@
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Servicios', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Servicios', 'drmejia' ); ?></p>
                 <ul>
-                    <li><a href="<?php echo esc_url( home_url( '/servicios/asesoria-genetica/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( drmejia_service_url( 'servicios/asesoria-genetica', '/servicios/' ) ); ?>"><?php esc_html_e( 'Consulta genética', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/tamizaje/' ) ); ?>"><?php esc_html_e( 'Tamizaje neonatal', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/adn-fetal/' ) ); ?>"><?php esc_html_e( 'ADN fetal (NIPT)', 'drmejia' ); ?></a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Todos los servicios', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( drmejia_service_url( 'servicios/consulta-pediatrica', '/servicios/#pediatria' ) ); ?>"><?php esc_html_e( 'Pediatría', 'drmejia' ); ?></a></li>
                 </ul>
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Información', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Información', 'drmejia' ); ?></p>
                 <ul>
                     <li><a href="<?php echo esc_url( home_url( '/sobre/' ) ); ?>"><?php esc_html_e( 'Sobre el Dr. Mejía', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/medios/' ) ); ?>"><?php esc_html_e( 'Medios', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>"><?php esc_html_e( 'Preguntas frecuentes', 'drmejia' ); ?></a></li>
                     <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'drmejia' ); ?></a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/profesionales/' ) ); ?>"><?php esc_html_e( 'Para profesionales', 'drmejia' ); ?></a></li>
+                    <li><a href="https://www.facebook.com/doctorgerardomejia" rel="me">Facebook del Dr. Mejía</a></li>
+                    <li><a href="https://www.tiktok.com/@dr.gmb.gen" rel="me">TikTok del Dr. Mejía</a></li>
                 </ul>
             </div>
 
             <div>
-                <h4><?php esc_html_e( 'Contacto', 'drmejia' ); ?></h4>
+                <p class="h4"><?php esc_html_e( 'Contacto', 'drmejia' ); ?></p>
                 <ul>
                     <li><a href="<?php echo esc_url( drmejia_whatsapp_url() ); ?>" rel="noopener" target="_blank"><?php echo esc_html( DRMEJIA_PHONE_DISPLAY ); ?></a></li>
                     <li><?php echo esc_html( DRMEJIA_PHONE_CLINIC_DISPLAY ); ?></li>

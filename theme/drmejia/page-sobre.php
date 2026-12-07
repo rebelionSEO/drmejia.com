@@ -42,7 +42,7 @@ get_header();
 
         <div class="split-grid" style="margin-top: 32px;">
             <figure class="about-portrait">
-                <?php echo wp_get_attachment_image( 92, 'full', false, array( 'class' => 'about-portrait__image', 'alt' => __( 'Dr. Gerardo Mejía Baltodano, pediatra y genetista', 'drmejia' ), 'loading' => 'eager', 'decoding' => 'async' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <?php echo wp_get_attachment_image( 92, 'full', false, array( 'class' => 'about-portrait__image', 'src' => get_template_directory_uri() . '/assets/img/dr-gerardo-mejia-720.webp', 'srcset' => drmejia_img_srcset( 'dr-gerardo-mejia', array( 480, 720, 951 ) ), 'sizes' => '(max-width: 600px) 78vw, 340px', 'alt' => __( 'Dr. Gerardo Mejía Baltodano, pediatra y genetista', 'drmejia' ), 'loading' => 'eager', 'decoding' => 'async' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             </figure>
             <div>
                 <p class="lede" style="margin-bottom: 20px;">

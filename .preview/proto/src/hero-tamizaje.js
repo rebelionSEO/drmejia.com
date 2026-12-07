@@ -3,8 +3,7 @@
 //   ?dir=a (default, the doctor's pick 2026-11-01) the process in five steps (buttons, autoplay until touched); on the footprint,
 //                    hovering the heel zooms onto the sampling sites.
 //   ?dir=b           the footprint plus a "when?" slider: days of life against the doctor's window.
-// Facts from the doctor (2026-10-19): sides of the heel; 5-circle card; ideal 48–72 h, fine in the
-// first week, one month at most; results in 10–15 business days.
+// Keep sample timing and the estimated reporting window aligned with the service page.
 (function () {
     'use strict';
 
@@ -17,17 +16,17 @@
 
     var STEPS = [
         ['La huella', 'El pinchazo se hace <b>a los costados del talón</b>, en las zonas marcadas.'],
-        ['La gota', 'Un pinchazo pequeño y rápido; salen <b>unas gotas de sangre</b>.'],
+        ['La muestra', 'Se recogen <b>cinco gotas de sangre</b> del talón del bebé.'],
         ['La tarjeta', 'Las gotas llenan <b>los 5 círculos</b> de una tarjeta especial.'],
         ['Laboratorio', 'La tarjeta se seca y <b>viaja al laboratorio</b>, donde se analiza.'],
-        ['Resultados', 'Listos en <b>10 a 15 días hábiles</b>. El doctor los revisa y se los explica.']
+        ['Resultados', 'Alrededor de <b>7 a 15 días</b> desde la toma de muestra, sin fecha exacta garantizada. El doctor los revisa y se los explica.']
     ];
     var WHEN = [
-        ['Primer día', 'Antes de las 48 horas es pronto: se espera, salvo indicación médica.', 0.35],
-        ['2 a 3 días', '<b>El momento ideal:</b> entre las 48 y 72 horas de vida.', 1],
-        ['4 a 7 días', 'Todavía es un buen momento: <b>durante la primera semana</b>.', 0.8],
+        ['Primer día', 'La toma se recomienda durante la primera semana de vida.', 0.35],
+        ['2 a 3 días', 'La toma se recomienda durante la <b>primera semana de vida</b>.', 1],
+        ['4 a 7 días', 'La toma se recomienda durante la <b>primera semana de vida</b>.', 0.8],
         ['8 a 30 días', 'Aún se puede, <b>lo antes posible</b>: hasta el primer mes.', 0.55],
-        ['Más de 1 mes', 'Después del primer mes <b>ya no se recomienda</b>.', 0.2]
+        ['Más de 1 mes', 'Si el bebé ya cumplió un mes, consulte al Dr. Mejía para recibir orientación.', 0.2]
     ];
 
     var tagEl = box.querySelector('.placeholder-tag');
@@ -37,8 +36,8 @@
     box.classList.add('mx-has-scene', 'mx-tz');
     box.style.aspectRatio = 'auto';   // the theme's 4:3 box would widen past a phone screen at this height
     box.style.minHeight = 'clamp(470px, 125vw, 560px)';
-    box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', 'La prueba del talón: la huella del bebé con las zonas de punción a los costados del talón, una gota que llena los 5 círculos de la tarjeta, el laboratorio y los resultados.');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'La prueba del talón: la huella del bebé con las zonas de punción a los costados del talón, las cinco gotas de sangre en la tarjeta, el laboratorio y los resultados.');
 
     var canvas = document.createElement('canvas');
     canvas.className = 'mx-scene mx-scene-canvas';
