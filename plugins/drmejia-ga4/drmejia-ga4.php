@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dr. Mejía GTM
  * Description: Loads the dedicated Google Tag Manager container for doctorgerardomejia.com.
- * Version: 3.4.0
+ * Version: 3.4.1
  * Author: Dr. Gerardo Mejía
  */
 
@@ -287,7 +287,7 @@ function drmejia_ensure_static_pages() {
 add_action( 'init', 'drmejia_ensure_static_pages', 5 );
 
 /**
- * Keep unfinished service-detail URLs from becoming dead ends.
+ * Keep unfinished service-detail URLs and the retired WordPress privacy page from becoming dead ends.
  */
 function drmejia_redirect_service_placeholders() {
 	if ( ! is_404() ) {
@@ -303,6 +303,10 @@ function drmejia_redirect_service_placeholders() {
 		wp_safe_redirect( home_url( '/tamizaje/' ), 301 );
 		exit;
 	}
+	if ( 'politica-de-privacidad' === $path ) {
+		wp_safe_redirect( home_url( '/legal/#privacidad' ), 301 );
+		exit;
+	}
 }
 add_action( 'template_redirect', 'drmejia_redirect_service_placeholders', 1 );
 
@@ -316,13 +320,13 @@ function drmejia_privacy_tools() {
 	?>
 	<style>
 	#drmejia-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:920px;margin:auto;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:#17324d;box-shadow:0 8px 30px rgba(16,45,73,.2);font:500 13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:16px}
-	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0;flex:1}#drmejia-consent-actions{display:flex;gap:8px;flex-shrink:0}
+	#drmejia-consent[hidden]{display:none}#drmejia-consent p{margin:0;flex:1}#drmejia-consent a{color:#1e5ba8;text-decoration:underline;white-space:nowrap}#drmejia-consent-actions{display:flex;gap:8px;flex-shrink:0}
 	#drmejia-consent button{border:1px solid #1e5ba8;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 	#drmejia-consent-accept{background:#1e5ba8;color:#fff}#drmejia-consent-reject{background:#fff;color:#1e5ba8}
 	@media (max-width:600px){#drmejia-consent{left:8px;right:8px;bottom:8px;padding:10px 12px;flex-direction:column;align-items:stretch;gap:8px;font-size:12.5px}#drmejia-consent-actions button{flex:1;padding:8px 10px}}
 	</style>
 	<div id="drmejia-consent" role="dialog" aria-label="Preferencias de privacidad" aria-live="polite" hidden>
-		<p>Usamos analítica para entender cómo se utiliza este sitio y mejorarlo. No activaremos las cookies de analítica sin su permiso.</p>
+		<p>Usamos cookies de analítica para mejorar el sitio, solo con su permiso. <a href="<?php echo esc_url( home_url( '/legal/#cookies' ) ); ?>">Más información</a></p>
 		<div id="drmejia-consent-actions">
 			<button id="drmejia-consent-accept" type="button">Aceptar analítica</button>
 			<button id="drmejia-consent-reject" type="button">Continuar sin analítica</button>
