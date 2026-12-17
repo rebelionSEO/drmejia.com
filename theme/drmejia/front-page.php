@@ -200,7 +200,7 @@ get_header();
 
         <?php
         $steps = array(
-            array( 'n' => '1', 'title' => __( 'Solicite su cita', 'drmejia' ),    'desc' => __( 'Por WhatsApp, formulario o llamada.', 'drmejia' ) ),
+            array( 'n' => '1', 'title' => __( 'Solicite su cita', 'drmejia' ),    'desc' => __( 'Por WhatsApp o mediante el formulario de contacto.', 'drmejia' ) ),
             array( 'n' => '2', 'title' => __( 'Consulta inicial', 'drmejia' ),    'desc' => __( 'Evaluación completa del paciente y conversación con los padres.', 'drmejia' ) ),
             array( 'n' => '3', 'title' => __( 'Siguientes pasos', 'drmejia' ), 'desc' => __( 'Explicamos lo que sí y no sabemos, y si aplica, estudios o seguimiento. No prometemos un diagnóstico en una sola consulta.', 'drmejia' ) ),
         );
@@ -284,11 +284,11 @@ get_header();
             ),
             array(
                 'q' => __( '¿Cómo agendo una cita?', 'drmejia' ),
-                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o con el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ),
+                'a' => __( 'Por WhatsApp al 7850-0419 o mediante el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ),
             ),
             array(
                 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),
-                'a' => __( 'Lunes a viernes, 12:00 a 1:00 PM y 3:00 a 6:00 PM; sábados de 8:00 AM a 12:00 PM, en Clínica Perinatal, Managua.', 'drmejia' ),
+                'a' => __( 'En el Hospital Vivian Pellas atendemos de lunes a viernes de 12:00 a 1:00 p. m. y de 3:00 a 6:00 p. m., y los sábados de 8:00 a. m. a 12:00 p. m.', 'drmejia' ),
             ),
             array(
                 'q' => __( '¿Qué estudios genéticos realizan?', 'drmejia' ),
@@ -407,7 +407,7 @@ get_header();
             <div>
                 <h2><?php esc_html_e( 'Estamos aquí cuando su familia nos necesite', 'drmejia' ); ?></h2>
                 <p class="lede">
-                    <?php echo esc_html( sprintf( __( 'Horario: %s. Para citas más rápidas, escríbanos por WhatsApp.', 'drmejia' ), DRMEJIA_HOURS ) ); ?>
+                    <?php esc_html_e( 'Escríbanos por WhatsApp para coordinar su cita en el Hospital Vivian Pellas.', 'drmejia' ); ?>
                 </p>
                 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                     <a href="<?php echo esc_url( drmejia_whatsapp_url( __( 'Hola, quisiera agendar una consulta.', 'drmejia' ) ) ); ?>"
@@ -427,10 +427,10 @@ get_header();
                 <div class="home-cta-row">
                     <?php echo drmejia_icon( 'pin', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                     <div>
-                        <div class="row-label"><?php esc_html_e( 'La clínica', 'drmejia' ); ?></div>
+                        <div class="row-label"><?php esc_html_e( 'Consultorio', 'drmejia' ); ?></div>
                         <div class="row-value">
-                            <?php esc_html_e( 'Clínica Perinatal · De los semáforos del Monte de los Olivos', 'drmejia' ); ?><br>
-                            <?php esc_html_e( '1c al lago, 1c al este y 20m al sur · Managua', 'drmejia' ); ?>
+                            <?php esc_html_e( 'Hospital Vivian Pellas · Managua', 'drmejia' ); ?><br>
+                            <?php esc_html_e( 'Primera torre, segundo piso, consultorio 202', 'drmejia' ); ?>
                         </div>
                     </div>
                 </div>
@@ -444,8 +444,8 @@ get_header();
                 <div class="home-cta-row">
                     <?php echo drmejia_icon( 'phone', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                     <div>
-                        <div class="row-label"><?php esc_html_e( 'Teléfono · WhatsApp', 'drmejia' ); ?></div>
-                        <div class="row-value"><?php echo esc_html( DRMEJIA_PHONE_DISPLAY ); ?></div>
+                        <div class="row-label"><?php esc_html_e( 'Citas', 'drmejia' ); ?></div>
+                        <a class="row-value" href="<?php echo esc_url( drmejia_whatsapp_url() ); ?>"><?php echo esc_html( DRMEJIA_PHONE_DISPLAY ); ?></a>
                     </div>
                 </div>
             </div>

@@ -21,8 +21,8 @@ $faq_groups = array(
     'consulta' => array(
         'label' => __( 'La consulta', 'drmejia' ),
         'items' => array(
-            array( 'q' => __( '¿Cómo agendo una cita?', 'drmejia' ),                'a' => __( 'Por WhatsApp al 8884-2159, llamando a la clínica o usando el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ) ),
-            array( 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),     'a' => __( 'Lunes a viernes, 12:00 a 1:00 PM y 3:00 a 6:00 PM; sábados de 8:00 AM a 12:00 PM, en Clínica Perinatal, Managua.', 'drmejia' ) ),
+            array( 'q' => __( '¿Cómo agendo una cita?', 'drmejia' ),                'a' => __( 'Por WhatsApp al 7850-0419 o mediante el formulario de contacto. Si usa el formulario, el consultorio se comunicará con usted para coordinar la cita.', 'drmejia' ) ),
+            array( 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),     'a' => __( 'En el Hospital Vivian Pellas atendemos de lunes a viernes de 12:00 a 1:00 p. m. y de 3:00 a 6:00 p. m., y los sábados de 8:00 a. m. a 12:00 p. m.', 'drmejia' ) ),
             array( 'q' => __( '¿Atienden consultas virtuales?', 'drmejia' ),       'a' => __( 'Sí. Ofrecemos teleconsulta para pacientes fuera de Managua y fuera de Nicaragua, segundas opiniones, asesoría genética y seguimiento de casos previamente evaluados.', 'drmejia' ) ),
             
         ),

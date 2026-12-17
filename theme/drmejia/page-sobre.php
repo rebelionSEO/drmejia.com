@@ -78,7 +78,7 @@ get_header();
             array( 'year' => '—',        'title' => __( 'Fellowship · Hipnosis en Pediatría', 'drmejia' ),                   'where' => __( 'Sociedad Americana de Conducta y Desarrollo · Pittsburgh, USA', 'drmejia' ) ),
             array( 'year' => '—',        'title' => __( 'Fellowship · Asesoramiento Genético Oncológico', 'drmejia' ),       'where' => __( 'Instituto Ángel H. Roffo · Universidad de Buenos Aires', 'drmejia' ) ),
             array( 'year' => '2006–13',  'title' => __( 'Director del Hospital Infantil Manuel de Jesús Rivera', 'drmejia' ),'where' => __( '7 años · Hospital pediátrico de referencia nacional', 'drmejia' ) ),
-            array( 'year' => __( 'Hoy', 'drmejia' ), 'title' => __( 'Práctica clínica · Pediatría y genética', 'drmejia' ), 'where' => __( 'Clínica Perinatal · Managua, Nicaragua', 'drmejia' ) ),
+            array( 'year' => __( 'Hoy', 'drmejia' ), 'title' => __( 'Práctica clínica · Pediatría y genética', 'drmejia' ), 'where' => __( 'Hospital Vivian Pellas · Managua, Nicaragua', 'drmejia' ) ),
         );
         ?>
         <div class="row-stack">

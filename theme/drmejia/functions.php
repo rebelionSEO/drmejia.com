@@ -19,13 +19,10 @@ if ( ! defined( 'DRMEJIA_NAME_SHORT' ) ) {
     define( 'DRMEJIA_NAME_SHORT', 'Dr. Gerardo Mejía' );
 }
 if ( ! defined( 'DRMEJIA_WHATSAPP' ) ) {
-    define( 'DRMEJIA_WHATSAPP', '50588842159' );
+    define( 'DRMEJIA_WHATSAPP', '50578500419' );
 }
 if ( ! defined( 'DRMEJIA_PHONE_DISPLAY' ) ) {
-    define( 'DRMEJIA_PHONE_DISPLAY', 'WhatsApp · 8884-2159' );
-}
-if ( ! defined( 'DRMEJIA_PHONE_CLINIC_DISPLAY' ) ) {
-    define( 'DRMEJIA_PHONE_CLINIC_DISPLAY', 'Citas · llamar a la clínica' );
+    define( 'DRMEJIA_PHONE_DISPLAY', 'WhatsApp · 7850-0419' );
 }
 if ( ! defined( 'DRMEJIA_HOURS' ) ) {
     define( 'DRMEJIA_HOURS', 'Lun–Vie 12:00–1:00 PM y 3:00–6:00 PM · Sáb 8:00 AM–12:00 PM' );
@@ -225,7 +222,7 @@ function drmejia_schema_physician( $data ) {
         'medicalSpecialty'          => array( 'Pediatric', 'Genetic' ),
         'address'                   => array(
             '@type'           => 'PostalAddress',
-            'streetAddress'   => 'Clínica Perinatal, de los semáforos del Monte de los Olivos, 1c al lago, 1c al este y 20m al sur',
+            'streetAddress'   => 'Hospital Vivian Pellas, primera torre, segundo piso, consultorio 202',
             'addressLocality' => 'Managua',
             'addressCountry'  => 'NI',
         ),
@@ -367,3 +364,10 @@ add_action( 'wp', function () {
         return $entities;
     }, 100 );
 } );
+
+// The motion plugin's contact animation gives directions to the former office.
+add_action( 'wp_enqueue_scripts', function () {
+    if ( is_page( 'contacto' ) ) {
+        wp_dequeue_script( 'drmejia-motion-sig' );
+    }
+}, 30 );

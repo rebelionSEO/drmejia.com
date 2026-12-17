@@ -234,7 +234,7 @@ get_header();
                 </details>
                 <details class="card">
                     <summary><?php esc_html_e( '¿Dónde se realiza la consulta?', 'drmejia' ); ?></summary>
-                    <p class="body"><?php esc_html_e( 'En Clínica Perinatal, Managua. Confirme su cita y el lugar exacto antes de acudir.', 'drmejia' ); ?></p>
+                    <p class="body"><?php esc_html_e( 'En el Hospital Vivian Pellas, Managua, primera torre, segundo piso, consultorio 202. Confirme su cita y el lugar exacto antes de acudir.', 'drmejia' ); ?></p>
                 </details>
                 <details class="card">
                     <summary><?php esc_html_e( '¿Cómo agendo una consulta pediátrica?', 'drmejia' ); ?></summary>

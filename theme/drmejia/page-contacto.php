@@ -61,7 +61,7 @@ get_header();
                         <h3 class="h4">WhatsApp</h3>
                     </div>
                     <p style="font-size: 14px; margin-bottom: 16px;">
-                        <?php echo esc_html( sprintf( __( 'La forma más rápida de comunicarse. Horario: %s.', 'drmejia' ), DRMEJIA_HOURS ) ); ?>
+                        <?php esc_html_e( 'Escríbanos para solicitar una cita con el Dr. Gerardo Mejía Baltodano.', 'drmejia' ); ?>
                     </p>
                     <a href="<?php echo esc_url( drmejia_whatsapp_url( __( 'Hola, quisiera agendar una consulta.', 'drmejia' ) ) ); ?>"
                        class="btn"
@@ -77,23 +77,20 @@ get_header();
                         <span class="icon-circle" style="width: 44px; height: 44px; margin-bottom: 0;">
                             <?php echo drmejia_icon( 'pin', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                         </span>
-                        <h3 class="h4"><?php esc_html_e( 'La clínica', 'drmejia' ); ?></h3>
+                        <h3 class="h4"><?php esc_html_e( 'Consultorio', 'drmejia' ); ?></h3>
                     </div>
                     <p style="margin: 0; font-size: 14px; color: var(--ink); line-height: 1.6;">
-                        <?php esc_html_e( 'Clínica Perinatal', 'drmejia' ); ?><br>
-                        <?php esc_html_e( 'De los semáforos del Monte de los Olivos', 'drmejia' ); ?><br>
-                        <?php esc_html_e( '1c al lago, 1c al este, 20m al sur', 'drmejia' ); ?><br>
-                        <?php esc_html_e( 'Managua, Nicaragua', 'drmejia' ); ?>
+                        <?php esc_html_e( 'Hospital Vivian Pellas', 'drmejia' ); ?><br>
+                        <?php esc_html_e( 'Primera torre, segundo piso, consultorio 202', 'drmejia' ); ?><br>
+                        <?php esc_html_e( 'Managua, Nicaragua', 'drmejia' ); ?><br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+Vivian+Pellas+Managua+Nicaragua" target="_blank" rel="noopener" style="text-decoration: underline;"><?php esc_html_e( 'Buscar el hospital en Google Maps', 'drmejia' ); ?></a>
                     </p>
                     <hr style="border: 0; border-top: 1px solid var(--rule); margin: 16px 0;">
                     <div class="meta" style="font-size: 12px; margin-bottom: 4px;"><?php esc_html_e( 'Horario', 'drmejia' ); ?></div>
                     <div style="font-size: 14px; font-weight: 600;"><?php echo esc_html( DRMEJIA_HOURS ); ?></div>
-                    <div style="font-size: 13px; color: var(--ink-3); margin-top: 8px;"><?php echo esc_html( DRMEJIA_PHONE_CLINIC_DISPLAY ); ?></div>
                 </div>
 
-                <div class="placeholder-block" style="aspect-ratio: 16 / 9; border-radius: var(--r-lg);">
-                    <span class="placeholder-tag"><?php esc_html_e( 'mapa · ubicación de la clínica', 'drmejia' ); ?></span>
-                </div>
+
             </div>
         </div>
     </div>
