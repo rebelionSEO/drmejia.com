@@ -288,7 +288,7 @@ get_header();
             ),
             array(
                 'q' => __( '¿Cuál es el horario de atención?', 'drmejia' ),
-                'a' => __( 'En el Hospital Vivian Pellas atendemos de lunes a viernes de 12:00 a 1:00 p. m. y de 3:00 a 6:00 p. m., y los sábados de 8:00 a. m. a 12:00 p. m.', 'drmejia' ),
+                'a' => __( 'En el Hospital Vivian Pellas atendemos de lunes a viernes de 1:00 a 5:00 p. m., y los sábados de 8:00 a. m. a 12:00 p. m.', 'drmejia' ),
             ),
             array(
                 'q' => __( '¿Qué estudios genéticos realizan?', 'drmejia' ),

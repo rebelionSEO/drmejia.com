@@ -25,10 +25,10 @@ if ( ! defined( 'DRMEJIA_PHONE_DISPLAY' ) ) {
     define( 'DRMEJIA_PHONE_DISPLAY', 'WhatsApp · 7850-0419' );
 }
 if ( ! defined( 'DRMEJIA_HOURS' ) ) {
-    define( 'DRMEJIA_HOURS', 'Lun–Vie 12:00–1:00 PM y 3:00–6:00 PM · Sáb 8:00 AM–12:00 PM' );
+    define( 'DRMEJIA_HOURS', 'Lun–Vie 1:00–5:00 PM · Sáb 8:00 AM–12:00 PM' );
 }
 if ( ! defined( 'DRMEJIA_HOURS_WEEKDAY' ) ) {
-    define( 'DRMEJIA_HOURS_WEEKDAY', '12:00–1:00 PM · 3:00–6:00 PM' );
+    define( 'DRMEJIA_HOURS_WEEKDAY', '1:00–5:00 PM' );
 }
 if ( ! defined( 'DRMEJIA_EMAIL' ) ) {
     define( 'DRMEJIA_EMAIL', '' ); // destination email TBD
@@ -231,14 +231,8 @@ function drmejia_schema_physician( $data ) {
             array(
                 '@type'     => 'OpeningHoursSpecification',
                 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
-                'opens'     => '12:00',
-                'closes'    => '13:00',
-            ),
-            array(
-                '@type'     => 'OpeningHoursSpecification',
-                'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
-                'opens'     => '15:00',
-                'closes'    => '18:00',
+                'opens'     => '13:00',
+                'closes'    => '17:00',
             ),
             array(
                 '@type'     => 'OpeningHoursSpecification',
