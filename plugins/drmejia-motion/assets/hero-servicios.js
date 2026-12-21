@@ -102,7 +102,8 @@
         if (wide) {
             if (actions) { actions.style.marginBottom = ''; }
             var x0 = right + 40;
-            stage.style.cssText = 'left:' + x0 + 'px;right:-' + Math.round(hr.width * 0.02) + 'px;top:' + (titleTop + 16) + 'px;height:' + (factsTop - titleTop - 52) + 'px';
+            // right:0, not a bleed: this hero can't clip (the canvas reaches up), so a bleed scrolls the page sideways
+            stage.style.cssText = 'left:' + x0 + 'px;right:0;top:' + (titleTop + 16) + 'px;height:' + (factsTop - titleTop - 52) + 'px';
             cap.style.cssText = 'left:' + x0 + 'px;right:24px;top:' + (factsTop - 34) + 'px;text-align:center';
         } else {
             if (actions) { actions.style.marginBottom = '330px'; }
