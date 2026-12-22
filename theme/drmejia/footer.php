@@ -38,7 +38,8 @@
             <div>
                 <p class="h4"><?php esc_html_e( 'Contacto', 'drmejia' ); ?></p>
                 <ul>
-                    <li><a href="<?php echo esc_url( drmejia_whatsapp_url() ); ?>" rel="noopener" target="_blank"><?php echo esc_html( DRMEJIA_PHONE_DISPLAY ); ?></a></li>
+                    <li><a href="<?php echo esc_url( drmejia_whatsapp_url() ); ?>" rel="noopener" target="_blank"><?php echo esc_html( sprintf( __( 'Citas por %s', 'drmejia' ), DRMEJIA_PHONE_DISPLAY ) ); ?></a></li>
+                    <li><a href="<?php echo esc_url( 'tel:+' . DRMEJIA_PHONE_DOCTOR ); ?>"><?php echo esc_html( sprintf( __( 'Dr. Mejía · %s', 'drmejia' ), DRMEJIA_PHONE_DOCTOR_DISPLAY ) ); ?></a></li>
                     <?php if ( DRMEJIA_EMAIL ) : ?>
                     <li><a href="mailto:<?php echo esc_attr( DRMEJIA_EMAIL ); ?>"><?php echo esc_html( DRMEJIA_EMAIL ); ?></a></li>
                     <?php endif; ?>

@@ -24,6 +24,12 @@ if ( ! defined( 'DRMEJIA_WHATSAPP' ) ) {
 if ( ! defined( 'DRMEJIA_PHONE_DISPLAY' ) ) {
     define( 'DRMEJIA_PHONE_DISPLAY', 'WhatsApp · 7850-0419' );
 }
+if ( ! defined( 'DRMEJIA_PHONE_DOCTOR' ) ) {
+    define( 'DRMEJIA_PHONE_DOCTOR', '50588842159' ); // the doctor's own line; appointments go to DRMEJIA_WHATSAPP (his assistant)
+}
+if ( ! defined( 'DRMEJIA_PHONE_DOCTOR_DISPLAY' ) ) {
+    define( 'DRMEJIA_PHONE_DOCTOR_DISPLAY', '8884-2159' );
+}
 if ( ! defined( 'DRMEJIA_HOURS' ) ) {
     define( 'DRMEJIA_HOURS', 'Lun–Vie 1:00–5:00 PM · Sáb 8:00 AM–12:00 PM' );
 }
@@ -358,10 +364,3 @@ add_action( 'wp', function () {
         return $entities;
     }, 100 );
 } );
-
-// The motion plugin's contact animation gives directions to the former office.
-add_action( 'wp_enqueue_scripts', function () {
-    if ( is_page( 'contacto' ) ) {
-        wp_dequeue_script( 'drmejia-motion-sig' );
-    }
-}, 30 );

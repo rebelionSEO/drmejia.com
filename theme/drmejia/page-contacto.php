@@ -54,7 +54,7 @@ get_header();
                 </p>
             </div>
 
-            <div class="contact-info-stack">
+            <div class="contact-info-stack" style="min-width: 0;">
                 <div class="card contact-card-green">
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
                         <?php echo drmejia_icon( 'whatsapp', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -88,9 +88,13 @@ get_header();
                     <hr style="border: 0; border-top: 1px solid var(--rule); margin: 16px 0;">
                     <div class="meta" style="font-size: 12px; margin-bottom: 4px;"><?php esc_html_e( 'Horario', 'drmejia' ); ?></div>
                     <div style="font-size: 14px; font-weight: 600;"><?php echo esc_html( DRMEJIA_HOURS ); ?></div>
+                    <div class="meta" style="font-size: 12px; margin: 12px 0 4px;"><?php esc_html_e( 'Teléfono del Dr. Mejía', 'drmejia' ); ?></div>
+                    <a href="<?php echo esc_url( 'tel:+' . DRMEJIA_PHONE_DOCTOR ); ?>" style="display: inline-block; padding: 4px 0; font-size: 14px; font-weight: 600; text-decoration: underline;"><?php echo esc_html( DRMEJIA_PHONE_DOCTOR_DISPLAY ); ?></a>
                 </div>
 
-
+                <div class="placeholder-block" style="aspect-ratio: 16 / 9; min-height: 240px; max-width: 100%; border-radius: var(--r-lg);">
+                    <span class="placeholder-tag"><?php esc_html_e( 'mapa · cómo llegar al consultorio', 'drmejia' ); ?></span>
+                </div>
             </div>
         </div>
     </div>

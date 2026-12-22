@@ -1,7 +1,7 @@
-// /contacto/ signature (prototype): "Cómo llegar, a la nicaragüense". The map placeholder becomes a
-// schematic of the clinic's directions, walked as you scroll: from the traffic lights of Monte de los
-// Olivos, 1 cuadra al lago (north: in Managua "al lago" means toward Lake Xolotlán), 1 cuadra al este,
-// 20 m al sur. Each step's phrase shows in sync. Schematic, not to scale; a link opens Google Maps.
+// /contacto/ signature: "Cómo llegar al consultorio". The map placeholder becomes a schematic side
+// view of the Hospital Vivian Pellas, walked as you scroll: into the first tower, up to the second
+// floor, along to office 202. Each step's phrase shows in sync. Schematic, not to scale; a link opens
+// the hospital in Google Maps. (Until 2026-12 it walked the directions to the former office.)
 (function () {
     'use strict';
 
@@ -16,18 +16,20 @@
     }
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var NS = 'http://www.w3.org/2000/svg';
-    var MAPS = 'https://maps.app.goo.gl/2oXm2GGeiTNKHGD6A';   // the clinic's pin (Clínica Perinatal), from Gera 2026-11-01
+    var MAPS = 'https://www.google.com/maps/search/?api=1&query=Hospital+Vivian+Pellas+Managua+Nicaragua';
 
     var STEPS = [
-        'Desde los semáforos del Monte de los Olivos',
-        '1 cuadra al lago (al norte)',
-        '1 cuadra al este',
-        '20 m al sur',
-        'Clínica Perinatal'
+        'Hospital Vivian Pellas · Managua',
+        'Entre a la primera torre',
+        'Suba al segundo piso',
+        'Siga hasta el consultorio 202',
+        'Consultorio 202'
     ];
-    // Schematic geometry (content centred on x = 175, 260 units tall): blocks of 100 units; 20 m ≈ a
-    // fifth of a block. The viewBox widens to the box's proportions; streets run far to each side.
-    var S = { x: 125, y: 186 }, N1 = { x: 125, y: 86 }, E1 = { x: 225, y: 86 }, END = { x: 225, y: 106 };
+    // Schematic geometry (content centred on x = 175, 260 units tall). The tower's floors are 34 units;
+    // the ground floor is "primer piso", so "segundo piso" is the first floor up. The viewBox widens to
+    // the box's proportions; the ground runs far to each side.
+    var GROUND = 220, FLOOR = 34;
+    var S = { x: 30, y: GROUND - 8 }, T = { x: 140, y: GROUND - 8 }, U = { x: 140, y: GROUND - FLOOR - 8 }, END = { x: 236, y: GROUND - FLOOR - 8 };
 
     function el(name, attrs, parent) {
         var n = document.createElementNS(NS, name);
@@ -46,36 +48,57 @@
     };
 
     var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+    // The drawing keeps clear of the caption: the viewBox grows downward by the caption's height (measured
+    // with the longest step, so the framing doesn't jump as the steps change) and pins to the top. On a
+    // phone the caption wraps to two rows, so this matters most there.
+    var LONGEST = STEPS.reduce(function (a, b) { return b.length > a.length ? b : a; });
     function fitViewBox() {
-        var r = box.getBoundingClientRect(), h = 260, w = Math.max(300, h * r.width / Math.max(1, r.height));
+        var r = box.getBoundingClientRect(), bh = Math.max(1, r.height), now = chip.textContent;
+        chip.textContent = LONGEST;
+        var capH = cap.offsetHeight;
+        chip.textContent = now;
+        var room = Math.max(bh * 0.55, bh - capH - 20);   // px above the caption (12 inset + 8 clear)
+        var h = Math.max(260, (GROUND + 4) * bh / room), w = Math.max(300, h * r.width / bh);
         svg.setAttribute('viewBox', (175 - w / 2) + ' 0 ' + w + ' ' + h);
     }
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Esquema de cómo llegar: desde los semáforos del Monte de los Olivos, una cuadra al lago, una cuadra al este y veinte metros al sur, a la Clínica Perinatal.');
+    svg.setAttribute('aria-label', 'Esquema de cómo llegar: en el Hospital Vivian Pellas, entre a la primera torre, suba al segundo piso y siga hasta el consultorio 202.');
     svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
 
-    // Lake (north) along the top edge, softly waved.
-    var wave = 'M-600 0 H950 V30';
-    for (var wx = 950; wx > -600; wx -= 60) { wave += ' C' + (wx - 20) + ' 38 ' + (wx - 40) + ' 22 ' + (wx - 60) + ' 30'; }
-    el('path', { d: wave + ' Z', fill: C.soft, opacity: '0.95' });
-    el('text', { x: '175', y: '20', 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: C.brand, 'letter-spacing': '0.05em' }).textContent = '↑ LAGO XOLOTLÁN · NORTE';
-    // Street grid.
-    for (var gx = -575; gx <= 925; gx += 100) { el('line', { x1: gx, y1: 40, x2: gx, y2: 260, stroke: C.rule, 'stroke-width': gx === 125 ? 7 : 4, 'stroke-linecap': 'round' }); }
-    [86, 186].forEach(function (y) { el('line', { x1: -600, y1: y, x2: 950, y2: y, stroke: C.rule, 'stroke-width': y === 186 ? 7 : 4, 'stroke-linecap': 'round' }); });
+    el('text', { x: '175', y: '22', 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: C.brand, 'letter-spacing': '0.05em' }).textContent = 'HOSPITAL VIVIAN PELLAS · MANAGUA';
+    // The ground, far to each side.
+    el('rect', { x: '-600', y: GROUND, width: '1550', height: '400', fill: C.soft, opacity: '0.95' });
+    el('line', { x1: '-600', y1: GROUND, x2: '950', y2: GROUND, stroke: C.rule, 'stroke-width': '4', 'stroke-linecap': 'round' });
+    // Another building of the hospital behind, faint (not named: only the first tower matters here).
+    el('rect', { x: '292', y: '120', width: '96', height: String(GROUND - 120), rx: '3', fill: C.soft, opacity: '0.7' });
+    // The first tower: five floors, windows, the lift shaft, and floor numbers.
+    var TX = 104, TW = 172, TOP = GROUND - FLOOR * 5;
+    el('rect', { x: TX, y: TOP, width: TW, height: String(GROUND - TOP), rx: '3', fill: '#fff', stroke: C.rule, 'stroke-width': '3' });
+    for (var f = 1; f < 5; f++) { el('line', { x1: TX, y1: GROUND - FLOOR * f, x2: TX + TW, y2: GROUND - FLOOR * f, stroke: C.rule, 'stroke-width': '2' }); }
+    for (var fl = 0; fl < 5; fl++) {
+        for (var wx = TX + 54; wx < TX + TW - 12; wx += 22) {
+            if (!(fl === 1 && wx > 224 && wx < 250)) { el('rect', { x: wx, y: GROUND - FLOOR * (fl + 1) + 11, width: '10', height: '12', rx: '1.5', fill: C.soft }); }
+        }
+        el('text', { x: TX + 10, y: GROUND - FLOOR * fl - 12, 'font-size': '10', 'font-weight': '700', fill: C.ink3 }).textContent = String(fl + 1);
+    }
+    el('rect', { x: T.x - 9, y: TOP + 6, width: '18', height: String(GROUND - TOP - 6), rx: '2', fill: 'none', stroke: C.accent, 'stroke-width': '1.5', 'stroke-dasharray': '3 3' });
+    el('text', { x: TX + TW / 2, y: TOP - 8, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: C.brand, 'letter-spacing': '0.05em' }).textContent = 'PRIMERA TORRE';
+    // Office 202: its door on the second floor.
+    el('rect', { x: END.x - 7, y: GROUND - FLOOR * 2 + 7, width: '14', height: String(FLOOR - 7), rx: '1.5', fill: C.brand, opacity: '0.18' });
+    el('text', { x: END.x, y: GROUND - FLOOR * 2 + 4, 'text-anchor': 'middle', 'font-size': '10', 'font-weight': '700', fill: C.brand }).textContent = '202';
 
     // The route.
     var route = el('path', {
-        d: 'M ' + S.x + ' ' + S.y + ' L ' + N1.x + ' ' + N1.y + ' L ' + E1.x + ' ' + E1.y + ' L ' + END.x + ' ' + END.y,
+        d: 'M ' + S.x + ' ' + S.y + ' L ' + T.x + ' ' + T.y + ' L ' + U.x + ' ' + U.y + ' L ' + END.x + ' ' + END.y,
         fill: 'none', stroke: C.brand, 'stroke-width': '4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
     });
     var walker = el('circle', { r: '6', fill: C.brand, stroke: '#fff', 'stroke-width': '2.5' });
 
-    // Start: the traffic lights.
-    var lights = el('g', { transform: 'translate(' + (S.x - 30) + ' ' + (S.y - 14) + ')' });
-    el('rect', { width: '14', height: '30', rx: '4', fill: C.brand }, lights);
-    [7, 15, 23].forEach(function (cy, i) { el('circle', { cx: '7', cy: cy, r: '3.2', fill: i === 2 ? '#8FD3B0' : 'rgba(255,255,255,.55)' }, lights); });
-    // End: the clinic pin.
+    // Start: the way in, with an arrow.
+    var entry = el('g', { transform: 'translate(' + (S.x - 18) + ' ' + (S.y - 26) + ')' });
+    el('path', { d: 'M0 8 H18 M12 2 L18 8 L12 14', fill: 'none', stroke: C.brand, 'stroke-width': '2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, entry);
+    // End: the office pin.
     var pin = el('g', { transform: 'translate(' + END.x + ' ' + END.y + ')', opacity: '0' });
     el('path', { d: 'M0 0 C-9 -12 -13 -18 -13 -25 A13 13 0 1 1 13 -25 C13 -18 9 -12 0 0 Z', fill: C.brand }, pin);
     el('circle', { cx: '0', cy: '-25', r: '5', fill: '#fff' }, pin);
@@ -103,7 +126,7 @@
     window.addEventListener('resize', fitViewBox);
 
     var total = route.getTotalLength();
-    var segs = [S.y - N1.y, E1.x - N1.x, END.y - E1.y];   // lengths of the three legs
+    var segs = [T.x - S.x, T.y - U.y, END.x - U.x];   // lengths of the three legs
     route.style.strokeDasharray = total + ' ' + total;
     var shown = -1;
 
