@@ -314,6 +314,31 @@ function drmejia_form_spam_checks( $spam, $submission ) {
 add_filter( 'wpcf7_spam', 'drmejia_form_spam_checks', 10, 2 );
 
 /**
+ * "Reply" on an appointment email answers the patient, not consultas@. Added here rather than in the
+ * form's Additional headers because the email field is optional: a header template there is empty
+ * when it's left blank (CF7 flags it as invalid), while this only adds Reply-To for a valid address.
+ * The name is stripped of anything that could break the header (line breaks, quotes, <>, commas).
+ */
+function drmejia_form_reply_to( $components, $contact_form, $mail ) {
+	if ( ! is_object( $mail ) || ! method_exists( $mail, 'name' ) || 'mail' !== $mail->name() || ! class_exists( 'WPCF7_Submission' ) ) {
+		return $components;
+	}
+	$submission = WPCF7_Submission::get_instance();
+	if ( ! $submission ) {
+		return $components;
+	}
+	$email = sanitize_email( $submission->get_posted_string( 'correo' ) );
+	if ( ! $email || ! is_email( $email ) ) {
+		return $components;
+	}
+	$name   = trim( str_replace( array( "\r", "\n", '"', '<', '>', ',', ';' ), ' ', sanitize_text_field( $submission->get_posted_string( 'nombre' ) ) ) );
+	$header = 'Reply-To: ' . ( '' !== $name ? '"' . $name . '" ' : '' ) . '<' . $email . '>';
+	$components['additional_headers'] = trim( $components['additional_headers'] . "\n" . $header );
+	return $components;
+}
+add_filter( 'wpcf7_mail_components', 'drmejia_form_reply_to', 10, 3 );
+
+/**
  * Create the page records required by the theme's existing static templates.
  */
 function drmejia_ensure_static_pages() {
