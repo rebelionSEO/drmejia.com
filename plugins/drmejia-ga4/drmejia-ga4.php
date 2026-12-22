@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Dr. Mejía GTM
  * Description: Loads the dedicated Google Tag Manager container for doctorgerardomejia.com.
- * Version: 3.4.1
+ * Version: 3.5.0
  * Author: Dr. Gerardo Mejía
  */
 
@@ -253,6 +253,65 @@ function drmejia_handle_appointment() {
 }
 add_action( 'admin_post_nopriv_drmejia_appointment', 'drmejia_handle_appointment' );
 add_action( 'admin_post_drmejia_appointment', 'drmejia_handle_appointment' );
+
+/**
+ * Spam protection for the appointment form (Contact Form 7), invisible to patients. Any one check
+ * marks a submission as spam: no email is sent, and Flamingo keeps it under Spam with the reason, so
+ * a real request caught by mistake can still be found and answered.
+ *  1. A trap field people never see or reach (off-screen, out of the tab order, hidden from screen
+ *     readers). Bots that fill every input fill it.
+ *  2. A token the form's own script adds as it sends (seconds since the page opened). Every send
+ *     through CF7's script carries it; bots that post straight to the REST endpoint don't. A plain
+ *     post without JavaScript is not held to this, so visitors without scripts can still send.
+ *  3. Sent under 3 seconds after the page opened: faster than a person can enter a name and phone
+ *     and pick a service, even with autofill.
+ */
+function drmejia_form_trap_field( $html ) {
+	$trap = '<div class="dm-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">'
+		. '<label>No complete este campo <input type="text" name="dm_sitio" value="" tabindex="-1" autocomplete="off"></label>'
+		. '</div>';
+	return $trap . $html;
+}
+add_filter( 'wpcf7_form_elements', 'drmejia_form_trap_field' );
+
+function drmejia_form_send_token() {
+	wp_add_inline_script(
+		'contact-form-7',
+		"document.addEventListener('wpcf7beforesubmit',function(e){var d=e.detail&&e.detail.formData;if(d&&d.set){d.set('_dm_h',String(Math.round(performance.now()/1000)));}});"
+	);
+}
+add_action( 'wp_enqueue_scripts', 'drmejia_form_send_token', 20 );
+
+function drmejia_form_spam_checks( $spam, $submission ) {
+	if ( $spam ) {
+		return $spam;
+	}
+	$log = static function ( $reason ) use ( $submission ) {
+		if ( method_exists( $submission, 'add_spam_log' ) ) {
+			$submission->add_spam_log( array( 'agent' => 'drmejia', 'reason' => $reason ) );
+		}
+	};
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- CF7 handles the request; these are this plugin's own fields.
+	$trap = isset( $_POST['dm_sitio'] ) ? trim( (string) wp_unslash( $_POST['dm_sitio'] ) ) : '';
+	if ( '' !== $trap ) {
+		$log( 'Trap field filled.' );
+		return true;
+	}
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		if ( ! isset( $_POST['_dm_h'] ) ) {
+			$log( 'Sent to the REST endpoint without the form script.' );
+			return true;
+		}
+		$seconds = (int) $_POST['_dm_h'];
+		if ( $seconds < 3 ) {
+			$log( sprintf( 'Sent %d s after the page opened.', $seconds ) );
+			return true;
+		}
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
+	return false;
+}
+add_filter( 'wpcf7_spam', 'drmejia_form_spam_checks', 10, 2 );
 
 /**
  * Create the page records required by the theme's existing static templates.
